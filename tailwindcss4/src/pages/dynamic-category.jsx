@@ -204,7 +204,30 @@ export default function DynamicCategory(){
             const {data} = await searchTravelTickets({depart,arrival,category,date})
             setServicesOffered(data.services)
             setLimitToSearchTicket(true)
+            setPrevIndex(0)
+            setPrevSlide(0)
 
+        }catch(err){
+            console.log(err)
+        }
+
+    }
+
+    const clearTicketSearch = async() => {
+
+        try{
+            const {data} = await findByCategory('',category,0,2)
+            setServicesOffered(data.services)
+            
+            setPrevIndex(0)
+            setPrevSlide(0)
+            setLimitToSearchTicket(false)
+            setSearchTicket({
+                depart:"",
+                arrival:"",
+                date:""
+            })
+            setSearchText("")
         }catch(err){
             console.log(err)
         }
@@ -215,7 +238,7 @@ export default function DynamicCategory(){
 
         <div className={''}>
 
-            {!isEq && <SearchForm formStyle={'py-1 px-2 rounded-xl mt-1'} inputValue={searchText} handleChange={handleTextChange} handleSearch={handleSearch}/>}
+            {!isEq && <SearchForm formStyle={'py-1 px-2 rounded-xl mt-1'} inputValue={searchText} handleChange={handleTextChange} handleClearSearch={clearTicketSearch} handleSearch={handleSearch}/>}
                 {isEq && <Button
                 btnInnerText={`${toggleState.btnInnerText}`}
                 btnStyle={'bg-blue-400 w-[100%] py-2 my-2 box-border cursor-pointer rounded-lg'}
@@ -223,9 +246,11 @@ export default function DynamicCategory(){
                 {(isEq && toggleState.showForm) && <TravelForm 
                 handleChange={handleTicketChange}
                 handleSearchTicket={handleSearchTicket}
-                depart={searchTicket.depart} 
+                depart={searchTicket.depart}
                 arrival={searchTicket.arrival} 
-                date={searchTicket.date}/>}
+                date={searchTicket.date}
+                handleClearSearch={clearTicketSearch}
+                />}
 
             <div className={'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'}>
 
@@ -268,7 +293,7 @@ export default function DynamicCategory(){
                             city={each.city}
                             price={each.price}
                             description={each.description}
-                            serviceURL={`../service/information/${each._id}?serviceType=${each.category}&view=categories&searchTerm=${searchText}&prevIndex=${prevIndex}`}
+                            serviceURL={`../service/information/${each._id}?serviceType=${each.category}&view=categories&searchTerm=${searchText}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`}
                             bookingURL={`../../services/booking-type/${each._id}?bookingType=${each.category}&view=categories`}
                             isRelative={true}
                             imageStyle={'h-full w-full object-cover rounded-xl'}

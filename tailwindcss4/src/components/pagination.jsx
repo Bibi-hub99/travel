@@ -188,22 +188,22 @@ function Pagination(props){
 
             let nextElem;//stores 
 
-            
             if(direction === 'forward'){
                 nextElem = findElem.number + 1
                 props.handlePageArrow(findElem.skip + 2,findElem.number + 1)
             }else{
                 nextElem = findElem.number - 1
-                console.log(nextElem)
+            
                 if(findElem.skip > 0){
                     props.handlePageArrow(findElem.skip - 2,findElem.number - 1)
                 }
             }
 
+            console.log(nextElem)
 
             if(nextElem > 0){
 
-                
+                console.log(1000)
                 if(lastElemIndex + 1 === findLength && direction === "forward"){
                     x = [...x.slice(1),{number:findElem.number + 1,isOpened:true,skip:findElem.skip + 2}]
 

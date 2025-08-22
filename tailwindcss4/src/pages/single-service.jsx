@@ -45,7 +45,7 @@ function SingleServicePage(props){
     let subLink1 = '.',subLink2 = 'comments',subLink3 = 'similar-items'
     const subSearchParams1 = `?serviceType=${serviceType}&view=booking&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
     const subSearchParams2 = `?serviceType=${serviceType}&searchTerm=${searchTerm}&view=categories&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
-    const subSearchParams3 = `?serviceType=${serviceType}&depart=${depart}&arrival=${arrival}&date=${date}&view=categories&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
+    const subSearchParams3 = `?serviceType=${serviceType}&depart=${depart}&arrival=${arrival}&date=${date}&view=categories&prevIndex=${prevIndex}&prevSlide=${prevSlide}&limitToTicket=${limitToTicket}`
 
 
     if(view === 'booking'){
@@ -70,12 +70,16 @@ function SingleServicePage(props){
 
             if(isTravel){
                 allServicesBackLink = `../../../${serviceType}?depart=${depart}&arrival=${arrival}&date=${date}&limitToTicket=${limitToTicket}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
+                subLink1 = subLink1.concat(subSearchParams3)
+                subLink2 = subLink2.concat(subSearchParams3)
+                subLink3 = subLink3.concat(subSearchParams3)
             }else{
                 allServicesBackLink = `../../../${serviceType}?searchTerm=${searchTerm}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
+                subLink1 = subLink1.concat(subSearchParams2)
+                subLink2 = subLink2.concat(subSearchParams2)
+                subLink3 = subLink3.concat(subSearchParams2)   
+
             }
-            subLink1 = subLink1.concat(subSearchParams3)
-            subLink2 = subLink2.concat(subSearchParams3)
-            subLink3 = subLink3.concat(subSearchParams3)
 
         }
 
