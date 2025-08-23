@@ -34,14 +34,14 @@ function AllServicesPage(){
             }
         }
 
-        findServices(prevSlideIndex,2)
+        findServices(prevSlideIndex,10)
 
     },[])
 
     const handlePage = async(skip,index) => {
 
         try{
-            const {data} = await paginateServices({skip:skip,limit:2})
+            const {data} = await paginateServices({skip:skip,limit:10})
             setServicesOffered(data.services)
             setPrevIndex(skip)
             setPrevSlide(index)
@@ -57,7 +57,7 @@ function AllServicesPage(){
     const handlePageArrow = async(skip,index) => {
 
         try{
-            const {data} = await paginateServices({skip:skip,limit:2})
+            const {data} = await paginateServices({skip:skip,limit:10})
             setServicesOffered(data.services)
             setPrevIndex(skip)
             setPrevSlide(index)

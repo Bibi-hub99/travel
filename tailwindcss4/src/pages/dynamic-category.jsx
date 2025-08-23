@@ -86,7 +86,7 @@ export default function DynamicCategory(){
                 const {data} = await searchTravelTickets({depart,arrival,category,date})
                 setServicesOffered(data.services)
             }else{
-                const {data} = await findByCategory('',category,skip,2)
+                const {data} = await findByCategory('',category,skip,10)
                 setServicesOffered(data.services)
             }
 
@@ -113,7 +113,7 @@ export default function DynamicCategory(){
 
             }else{
 
-                const {data} = await findByCategory('',category,skip,2)
+                const {data} = await findByCategory('',category,skip,10)
                 setServicesOffered(data.services)
 
             }
@@ -140,7 +140,7 @@ export default function DynamicCategory(){
                     setServicesOffered(data.services)
 
                 }else if(limitToSearchTicket !== "true"){
-                    const {data} = await findByCategory('',category,prevIndex,2)
+                    const {data} = await findByCategory('',category,prevIndex,10)
                     setServicesOffered(data.services)
                 }
                 setIsLoading(false)
@@ -184,7 +184,7 @@ export default function DynamicCategory(){
         try{
 
             if(['stays','activities'].some((each)=>each === category)){
-                const {data} = await findByCategory(searchText,category,0,2)
+                const {data} = await findByCategory(searchText,category,0,10)
                 setServicesOffered(data.services)
             }
 
@@ -216,7 +216,7 @@ export default function DynamicCategory(){
     const clearTicketSearch = async() => {
 
         try{
-            const {data} = await findByCategory('',category,0,2)
+            const {data} = await findByCategory('',category,0,10)
             setServicesOffered(data.services)
             
             setPrevIndex(0)

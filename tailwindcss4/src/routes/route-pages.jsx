@@ -93,7 +93,7 @@ const routerPages = createBrowserRouter([
         path:'booking/service/information/:serviceID',
         element:(
             <Suspense fallback={<Loading/>}>
-                    <SingleServicePage urlLink={'../../..'} isRelative={true}/>
+                    <SingleServicePage bookingURL={'../../booking-type'} isRelative={true}/>
             </Suspense>
         ),
         children:[
@@ -127,11 +127,11 @@ const routerPages = createBrowserRouter([
         //we provide false on urlLink so the routing which will be applied is the one we defined
         //not one passed as props since we passed false and isRelative we give it true for route to be relative
         path:'booking/categories/service/information/:serviceID',
-        element:(
+        /*element:(
             <Suspense fallback={<Loading/>}>
-                <SingleServicePage urlLink={false} isRelative={true}/>
+                <SingleServicePage demo={'good'}/>
             </Suspense>
-        ),
+        ),*/
         children:[
             {
                 index:true,
@@ -153,7 +153,7 @@ const routerPages = createBrowserRouter([
                 path:"similar-items",
                 element:(
                     <Suspense fallback={<Loading/>}>
-                        <SimilarPage/>
+                        <SimilarPage bookingURL={'../../booking/service/booking-type'}/>
                     </Suspense>
                 )
             }
