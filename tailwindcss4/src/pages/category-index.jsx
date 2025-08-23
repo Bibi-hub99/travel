@@ -25,9 +25,6 @@ function CategoryIndex(){
     const [prevIndex,setPrevIndex] = useState(prevSlideIndex)
     const [prevSlide,setPrevSlide] = useState(prevIndexSlide)
 
-    console.log(prevIndex)
-    console.log(prevIndexSlide)
-
 
     const handleChange = (evt)=>{
 
@@ -44,7 +41,8 @@ function CategoryIndex(){
         
             try{
                 setIsLoading(true)
-                const {data} = await findByCategory(searchText,'stays',0,2)
+                const {data} = await findByCategory(searchText,'stays',0,10)
+                console.log(data)
                 setServicesOffered(data.services)
                 setPrevIndex(0)
                 setPrevSlide(0)
@@ -70,7 +68,7 @@ function CategoryIndex(){
                 setPrevIndex(0)
                 setPrevSlide(0)
 
-                const {data} = await findByCategory("","stays",0,2)
+                const {data} = await findByCategory("","stays",0,10)
                 setServicesOffered(data.services)
 
             }
@@ -97,7 +95,7 @@ function CategoryIndex(){
 
         }
 
-        findServices(searchText,'stays',prevIndex,2)
+        findServices(searchText,'stays',prevIndex,10)
 
     },[])
 
@@ -105,7 +103,7 @@ function CategoryIndex(){
     const handlePage = async (skip,index) => {
 
         try{
-            const {data} = await findByCategory(searchText,'stays',skip,2)
+            const {data} = await findByCategory(searchText,'stays',skip,10)
             setServicesOffered(data.services)
             setPrevIndex(skip)
             setPrevSlide(index)
@@ -117,7 +115,7 @@ function CategoryIndex(){
 
     const handlePageArrow = async(skip,index) => {
         try{
-            const {data} = await findByCategory(searchText,'stays',skip,2)
+            const {data} = await findByCategory(searchText,'stays',skip,10)
             setServicesOffered(data.services)
             setPrevIndex(skip)
             setPrevSlide(index)

@@ -3,7 +3,7 @@ import ServiceStayCard from "../components/service-staycard"
 import ServiceTravelCard from "../components/services-travelcard"
 
 
-function SimilarPage(){
+function SimilarPage(props){
 
     const [singleService,setSingleService,similarServices] = useOutletContext()
 
@@ -37,9 +37,9 @@ function SimilarPage(){
         city={eachService.city}
         price={eachService.price}
         description={eachService.description}
-        serviceURL={`../../${eachService._id}?serviceType=${serviceType}&searchTerm=${searchTerm}&view=${view}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`}
-        isRelative={true}
-        bookingURL={`..`}
+        serviceURL={`${props.serviceURL}/${eachService._id}?serviceType=${serviceType}&searchTerm=${searchTerm}&view=${view}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`}
+        isRelative={props.isRelative}
+        bookingURL={`${props.bookingURL}/${eachService._id}?bookingType=${singleService.category}`}
         key={`similar${eachService._id}?`}
         imageURL={eachService.imageURL}
         infoStyle={'py-2 px-1 font-bold'}
@@ -52,11 +52,12 @@ function SimilarPage(){
         imageURL={eachService.imageURL}
         title={eachService.title}
         price={eachService.price}
+        isRelative={props.isRelative}
         description={eachService.description}
         depart={`${eachService.location.country}, ${eachService.location.city}, ${eachService.uniqueFeatures.tripFromAddress.streetName}, ${eachService.uniqueFeatures.tripFromAddress.postCode}`}
         arrival={`${eachService.uniqueFeatures.tripToAddress.country}, ${eachService.uniqueFeatures.tripToAddress.city}, ${eachService.uniqueFeatures.tripToAddress.streetName}, ${eachService.uniqueFeatures.tripToAddress.postCode}`}
-        serviceURL={`../../booking/categories/service/information/${eachService._id}?serviceType=${serviceType}&view=${view}&depart=${depart}&arrival=${arrival}&date=${date}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`}
-        bookingURL={``}
+        serviceURL={`${props.serviceURL}/${eachService._id}?serviceType=${serviceType}&view=${view}&depart=${depart}&arrival=${arrival}&date=${date}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`}
+        bookingURL={`${props.bookingURL}/${eachService._id}?serviceType=${serviceType}&view=${view}&depart=${depart}&arrival=${arrival}&date=${date}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`}
         imageStyle={'h-full w-full object-cover rounded-xl'}
         infoStyle={'py-2 px-1 font-bold'}/>
 

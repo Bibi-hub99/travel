@@ -14,7 +14,10 @@ function BookingService(){
     const {serviceID} = useParams()
     const [searchParams,setSearchParams] = useSearchParams()
     const [service,setService] = useState({})
+    const [bookingInfo,setBookingInfo] = useState({})//handles booking info like check in and checkout date for apartment
     const [flashBang,setFlashBang] = useState(false)
+
+    console.log(bookingInfo)
 
     const navigate = useNavigate()
 
@@ -46,15 +49,24 @@ function BookingService(){
         )
     }*/
 
-    const makeABooking = async (serviceID,token) => {
+    const makeABooking = async () => {
         try{
-            const {data} = await makeBooking(serviceID,token)
+            const {data} = await makeBooking({serviceID,jwtToken,...bookingInfo})
             console.log(data)
         }catch(err){
             console.log(err)
         }
     }
 
+    const handleChange = (evt) => {
+        const {name,value} = evt.target
+        setBookingInfo((oldValue) => {
+            return {
+                ...oldValue,
+                [name]:value
+            }
+        })
+    }
 
     return (
         <div>
@@ -68,12 +80,12 @@ function BookingService(){
                     servicePrice={service.price}
                     serviceID={service._id}
                     makeABooking={makeABooking}
-                    jwtToken={jwtToken}/>
+                    inputChange={handleChange}
+                    />
                     :
                     <TransForm
                     serviceID={service._id}
                     makeABooking={makeABooking}
-                    jwtToken={jwtToken}
                     imageURL={service.imageURL}
                     serviceTitle={service.title}
                     servicePrice={service.price}

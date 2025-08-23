@@ -8,6 +8,7 @@ import Button from "../components/button"
 
 function SingleServicePage(props){
 
+
     const [value] = useMyContext()
     const {serviceID} = useParams()
     const [searchParams,setSearchParams] = useSearchParams()
@@ -37,7 +38,9 @@ function SingleServicePage(props){
     //this logic is based on the fact that we render categories page of stays as index then others dynamically
     //therefore we have to check if serviceType which is category matches stays to route to index or any of the ones rendered dynamically
 
-    const isTravel = ['flights','buses'].some((each)=>each === serviceType)
+    const categories = ['flights','buses']
+
+    const isTravel = categories.some((each)=>each === serviceType)
 
     //const baseURL = baseBookingURL === 'true'|| isBaseBookingURL === true ? `../../..`:`../../../${serviceType}`
 
@@ -61,20 +64,27 @@ function SingleServicePage(props){
 
         if(serviceType == 'stays'){
 
-            allServicesBackLink = `../../..?searchTerm=${searchTerm}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
+            allServicesBackLink = `${props.conditional1}?searchTerm=${searchTerm}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
             subLink1 = subLink1.concat(subSearchParams2)
             subLink2 = subLink2.concat(subSearchParams2)
             subLink3 = subLink3.concat(subSearchParams2)
 
         }else{
 
+
             if(isTravel){
-                allServicesBackLink = `../../../${serviceType}?depart=${depart}&arrival=${arrival}&date=${date}&limitToTicket=${limitToTicket}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
+                
+                const serviceT = categories.find((each) => each === serviceType)
+                //finding the matching element in the categories array for dynamic back route
+                allServicesBackLink = `${props.conditional2 + '/' + serviceT}?depart=${depart}&arrival=${arrival}&date=${date}&limitToTicket=${limitToTicket}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
                 subLink1 = subLink1.concat(subSearchParams3)
                 subLink2 = subLink2.concat(subSearchParams3)
                 subLink3 = subLink3.concat(subSearchParams3)
+
             }else{
-                allServicesBackLink = `../../../${serviceType}?searchTerm=${searchTerm}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
+
+                const serviceT = serviceType
+                allServicesBackLink = `${props.conditional3 + '/' + serviceT}?searchTerm=${searchTerm}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`
                 subLink1 = subLink1.concat(subSearchParams2)
                 subLink2 = subLink2.concat(subSearchParams2)
                 subLink3 = subLink3.concat(subSearchParams2)   
@@ -123,7 +133,7 @@ function SingleServicePage(props){
                         btnInnerText={value.icons[13].icon}
                         btnStyle={'absolute top-0 right-2 cursor-pointer text-[1.7rem]'}/>
 
-                        <NavLink className={'absolute bottom-1 right-1 bg-blue-500 px-5 py-2 rounded-tl-xl rounded-br-xl shadow-black shadow-xl/30 hover:text-white'} to={props.bookingURL} relative={props.isRelative ? "path":"route"}>Book Now R{singleService.price} {value.icons[6].icon}</NavLink>
+                        <NavLink className={'absolute bottom-1 right-1 bg-blue-500 px-5 py-2 rounded-tl-xl rounded-br-xl shadow-black shadow-xl/30 hover:text-white'} to={`${props.bookingURL}/${serviceID}?bookingType=${serviceType}`} relative={props.isRelative ? "path":"route"}>Book Now R{singleService.price} {value.icons[6].icon}</NavLink>
                         <h2 className={'absolute top-1 left-1 text-white text-[1.4rem]'}>{singleService.title}</h2>
                     </div>
                     <br></br>

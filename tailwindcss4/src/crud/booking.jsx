@@ -37,7 +37,19 @@ export const bookService = async(serviceID,token) => {
     return service
 }
 
-export const makeBooking = async(serviceID,token) => {
-    const response = axios.put(`${baseURL}/protected/booking/service/${serviceID}`,{jwtToken:token},{headers:{Authorization:token}})
+export const makeBooking = async({serviceID,jwtToken,...bookingInfo}) => {
+
+    //handles booking initiating and does it dynamically if it is an apartment booking or activity booking then
+    //we add check in and check out date otherwise we do not we send an empty object
+
+    const bookingObj = {}
+
+    if(bookingInfo.check_in_date){
+        bookingObj.check_in_date = bookingInfo.check_in_date,
+        bookingObj.check_out_date = bookingInfo.check_out_date
+
+    }
+
+    const response = axios.put(`${baseURL}/protected/booking/service/${serviceID}`,{...bookingInfo},{headers:{Authorization:jwtToken}})
     return response
 }

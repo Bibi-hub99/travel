@@ -93,7 +93,7 @@ const routerPages = createBrowserRouter([
         path:'booking/service/information/:serviceID',
         element:(
             <Suspense fallback={<Loading/>}>
-                    <SingleServicePage urlLink={'../../..'} isRelative={true}/>
+                    <SingleServicePage bookingURL={'../../booking-type'} isRelative={true}/>
             </Suspense>
         ),
         children:[
@@ -117,7 +117,7 @@ const routerPages = createBrowserRouter([
                 path:'similar-items',
                 element:(
                     <Suspense fallback={<Loading/>}>
-                        <SimilarPage/>
+                        <SimilarPage isRelative={true} serviceURL={'../..'} bookingURL={'../../../booking-type'}/>
                     </Suspense>
                 )
             }
@@ -129,7 +129,7 @@ const routerPages = createBrowserRouter([
         path:'booking/categories/service/information/:serviceID',
         element:(
             <Suspense fallback={<Loading/>}>
-                <SingleServicePage urlLink={false} isRelative={true}/>
+                <SingleServicePage bookingURL={'../../../../service/booking-type'} conditional1={'../../..'} conditional2={'../../..'} conditional3={'../../..'} isRelative={true}/>
             </Suspense>
         ),
         children:[
@@ -153,7 +153,7 @@ const routerPages = createBrowserRouter([
                 path:"similar-items",
                 element:(
                     <Suspense fallback={<Loading/>}>
-                        <SimilarPage/>
+                        <SimilarPage isRelative={true} serviceURL={'../..'} bookingURL={'../../../../../service/booking-type'}/>
                     </Suspense>
                 )
             }

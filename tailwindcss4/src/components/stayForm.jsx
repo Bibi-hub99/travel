@@ -5,6 +5,10 @@ import Image from "./image"
 
 function StayForm(props){
 
+    const serviceID = props.serviceID
+    const jwtToken = props.jwtToken
+    const bookingInfo = props.bookingInfo
+
     return (
         <div className={'w-[98%] md:w-[70%] lg:w-[50%]'}>
             <div className={'bg-white shadow-lg/3 shadow-black p-2 box-border rounded-xl flex'}>
@@ -46,7 +50,7 @@ function StayForm(props){
                         <Button
                         btnInnerText={'Book'}
                         btnStyle={'bg-black text-white py-2 px-4 rounded-xl cursor-pointer'}
-                        handleClick={()=>props.makeABooking(props.serviceID,props.jwtToken)}/>
+                        handleClick={props.makeABooking}/>
                     </div>
 
                 </div>

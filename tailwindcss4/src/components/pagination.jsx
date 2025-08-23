@@ -24,17 +24,17 @@ function Pagination(props){
         {
             number:2,
             isOpened:false,
-            skip:2
+            skip:10
         },
         {
             number:3,
             isOpened:false,
-            skip:4
+            skip:20
         },
         {
             number:4,
             isOpened:false,
-            skip:6
+            skip:30
         }
     ])
 
@@ -54,19 +54,19 @@ function Pagination(props){
                 {
                     number:2,
                     isOpened:false,
-                    skip:2
+                    skip:10
                 },
 
                 {
                     number:3,
                     isOpened:false,
-                    skip:4
+                    skip:20
                 },
 
                 {
                     number:4,
                     isOpened:false,
-                    skip:6
+                    skip:30
                 },
 
             ])
@@ -83,12 +83,12 @@ function Pagination(props){
                     {
                         number:prevSlide - 2,
                         isOpened:false,
-                        skip:prevIndex - 4
+                        skip:prevIndex - 20
                     },
                     {
                         number:prevSlide - 1,
                         isOpened:false,
-                        skip:prevIndex - 2
+                        skip:prevIndex - 10
                     },
                     {
                         number:prevSlide,
@@ -98,7 +98,7 @@ function Pagination(props){
                     {
                         number:prevSlide + 1,
                         isOpened:false,
-                        skip:prevIndex + 2
+                        skip:prevIndex + 10
                     }
 
                 ]
@@ -122,7 +122,10 @@ function Pagination(props){
     const checkFn = (skip,elemNum,prevIndex)=>{
 
 
+        //thre args passed are for skip for skipping docs in the db,elemNum for element number in the pages array for pagination
+        //and prevIndex for 
         props.handlePage(skip,elemNum,prevIndex).then(()=>{
+
 
             setPages((oldValue)=>{
 
@@ -133,7 +136,7 @@ function Pagination(props){
                 let x = [...oldValue]
     
                 if(clickElementIndex === findLength - 1){
-                    x = [...oldValue.slice(1),{number:lastElement.number + 1,isOpened:false,skip:lastElement.skip + 2}]
+                    x = [...oldValue.slice(1),{number:lastElement.number + 1,isOpened:false,skip:lastElement.skip + 10}]
                 }
                 
                 if(clickElementIndex === 0){
@@ -145,7 +148,7 @@ function Pagination(props){
                     if(firstElement.number !== 1){
 
                         x = [...oldValue.slice(0,3)]
-                        x.unshift({number:firstElement.number - 1,isOpened:false,skip:firstElement.skip - 2})
+                        x.unshift({number:firstElement.number - 1,isOpened:false,skip:firstElement.skip - 10})
 
                     }
                     
@@ -190,12 +193,12 @@ function Pagination(props){
 
             if(direction === 'forward'){
                 nextElem = findElem.number + 1
-                props.handlePageArrow(findElem.skip + 2,findElem.number + 1)
+                props.handlePageArrow(findElem.skip + 10,findElem.number + 1)
             }else{
                 nextElem = findElem.number - 1
             
                 if(findElem.skip > 0){
-                    props.handlePageArrow(findElem.skip - 2,findElem.number - 1)
+                    props.handlePageArrow(findElem.skip - 10,findElem.number - 1)
                 }
             }
 
@@ -205,10 +208,10 @@ function Pagination(props){
 
                 console.log(1000)
                 if(lastElemIndex + 1 === findLength && direction === "forward"){
-                    x = [...x.slice(1),{number:findElem.number + 1,isOpened:true,skip:findElem.skip + 2}]
+                    x = [...x.slice(1),{number:findElem.number + 1,isOpened:true,skip:findElem.skip + 10}]
 
                 }else if(firstElem.number > 1  && direction === "back"){
-                    x = [{number:firstElem.number -  1,isOpened:true,skip:firstElem.skip - 2},...x.slice(0,3)]
+                    x = [{number:firstElem.number -  1,isOpened:true,skip:firstElem.skip - 10},...x.slice(0,3)]
 
                 }
                 
