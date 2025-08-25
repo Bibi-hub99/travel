@@ -6,6 +6,9 @@ const {findAccountType,getProfileInformation,updateInformation} = require("../cr
 const {isClient,isServiceProvider} = require("../utils/authorization")
 const {addService,getProviderServices,updateService,deleteService} = require("../crud/services")
 const {addComment,getComments} = require("../crud/serviceData")
+const {addFavorite,getFavorites} = require("../crud/favorites")
+
+const stripe = require("stripe")("sk_test_51S06OfRid7Z9DrSNp44HUJuyXwMcFw7jIIPd3OnYkFg1lG6i4Gc0Yx1SFBuV6mSQi3GhdfH7kdRqLVlJXvdBSYI300cesXze3X")
 
 const express = require("express")
 
@@ -40,6 +43,9 @@ ProtectedRouter.delete("/services/delete-service/:serviceID",passport.authentica
 
 ProtectedRouter.put("/services/add-comment/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),addComment)
 ProtectedRouter.get("/services/get-comments/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),getComments)
+
+ProtectedRouter.put("/services/favorites/add-favorite/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"not-authenticated"}),addFavorite)
+ProtectedRouter.get("/services/favorites/get-favorites",passport.authenticate("jwt",{session:false,failureRedirect:'not-authenticated'}),getFavorites)
 
 
 module.exports = ProtectedRouter

@@ -5,7 +5,7 @@ import {useParams,useNavigate,Navigate,useSearchParams} from "react-router-dom"
 import StayForm from "../components/stayForm"
 import TransForm from "../components/transportForm"
 import {useMyContext} from "../context/context"
-
+import {loadStripe} from "@stripe/stripe-js"
 
 function BookingService(){
 
@@ -17,7 +17,6 @@ function BookingService(){
     const [bookingInfo,setBookingInfo] = useState({})//handles booking info like check in and checkout date for apartment
     const [flashBang,setFlashBang] = useState(false)
 
-    console.log(bookingInfo)
 
     const navigate = useNavigate()
 
@@ -51,14 +50,16 @@ function BookingService(){
 
     const makeABooking = async () => {
         try{
+
             const {data} = await makeBooking({serviceID,jwtToken,...bookingInfo})
-            console.log(data)
+            
         }catch(err){
             console.log(err)
         }
     }
 
     const handleChange = (evt) => {
+        
         const {name,value} = evt.target
         setBookingInfo((oldValue) => {
             return {
@@ -66,6 +67,7 @@ function BookingService(){
                 [name]:value
             }
         })
+
     }
 
     return (

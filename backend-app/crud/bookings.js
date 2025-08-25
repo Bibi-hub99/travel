@@ -9,9 +9,12 @@ const makeBooking = async (req,res,next) => {
 
         const {serviceID} = req.params
 
-        const serviceToBook = await serviceModel.findById(serviceID,{_id:1,price:1,category:1,uniqueFeatures:1})
+        const serviceToBook = await serviceModel.findById(serviceID,{_id:1,price:1,title:1,imageURL:1,category:1,uniqueFeatures:1})
 
-        const bookingObj = {
+ 
+       return  res.status(200).json({success:true})
+
+        /*const bookingObj = {
             //userID:req.user_id,
         }
 
@@ -20,6 +23,12 @@ const makeBooking = async (req,res,next) => {
         if(serviceToBook.category === "stays" || serviceToBook.category === "activities"){
 
             const {check_in_date,check_out_date} = req.body
+
+            if(new Date(check_in_date) > new Date(check_out_date)){
+                console.log("wrong booking")
+                return res.status(201).json({success:false,message:'check in should be before check out date'})
+            }
+
 
             bookingObj.$push = {
                 bookings_information:{
@@ -32,20 +41,24 @@ const makeBooking = async (req,res,next) => {
             }
 
             //checking if there is a document within the same range as the requested booking range
-            const checkAvailability = await bookingModel.findOne({$and:[{serviceID:serviceID},{"bookings_information.uniqueFeatures.checkOut":{$gte:check_in_date}}]})
-            
-            
 
-            if(checkAvailability){
-                console.log('not available')
-            }else{
+            if(serviceToBook.category === "stays"){
+                
+                const checkAvailability = await bookingModel.findOne({$and:[{serviceID:serviceID},{"bookings_information.uniqueFeatures.checkOut":{$gte:check_in_date}}]})
 
-                if(new Date(check_in_date) < new Date(check_out_date)){
+                if(!checkAvailability){
+
                     await bookingModel.updateOne({serviceID:serviceID},bookingObj,{upsert:true})
-                    console.log('booking successfully')
+                    console.log('booking successful')
+
                 }else{
-                    console.log('check in date must be before check out date')
+                    console.log('not available')
                 }
+
+            }else if(serviceToBook.category === "activities"){
+
+                await bookingModel.updateOne({serviceID},bookingObj,{upsert:true})
+                console.log("booking successful")
 
             }
 
@@ -69,11 +82,11 @@ const makeBooking = async (req,res,next) => {
                 console.log('tickets no longer available')
             }
 
-        }
+        }*/
         res.status(200).json({success:true})
 
     }catch(err){
-        console.log(err)
+        console.log(err.message)
     }
 
 }

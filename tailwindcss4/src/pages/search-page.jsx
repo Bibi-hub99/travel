@@ -5,6 +5,7 @@ import {useMyContext} from "../context/context"
 import Button from "../components/button"
 import Input from "../components/input"
 import { LuSettings2 } from "react-icons/lu";
+import { IoCloseSharp } from "react-icons/io5";
 import { queryService } from "../crud/search";
 import  ServiceStayCard from "../components/service-staycard"
 import ServiceTravelCard from "../components/services-travelcard"
@@ -15,7 +16,9 @@ function SearchPage(){
     const [searchQuery,setSearchQuery] = useSearchParams()
     const [servicesOffered,setServicesOffered] = useState([])
     const [searchText,setSearchText] = useState(searchQuery.get("searchTerm"))
+    const [filterState,setFilterState] = useState(false)
     const navigate = useNavigate()
+    
 
     //return the specified query attribute or field to get
     const queryGetter = (attr)=>{
@@ -70,7 +73,7 @@ function SearchPage(){
         if(type === 'checkbox'){
             setSearchQuery({
                 ...queryObj,
-              [name]:checked
+              [name]:type === "checkbox" || "radio" ? checked : value
             })
         }else{
             setSearchQuery({
@@ -78,6 +81,7 @@ function SearchPage(){
                 [name]:value
             })   
         }
+
 
     }
 
@@ -128,10 +132,17 @@ function SearchPage(){
                     <Button
                     btnInnerText={<LuSettings2 className={'inline'}/>}
                     btnType={'button'}
+                    handleClick={()=>setFilterState(true)}
                     btnStyle={'text-[1.8rem] w-full text-center cursor-pointer'}/>
 
                     {/*filters and sorters */}
-                    <div className={'bg-white absolute text-left w-[250px] p-2 rounded-xl right-0 top-15 shadow-sm'} style={{zIndex:'9'}}>
+                    {filterState && <div className={'bg-white shadow-gray-300 shadow-sm absolute pt-7 pb-2 text-left w-[250px] px-2 rounded-xl right-0 top-15'} style={{zIndex:'9'}}>
+                        <Button
+                        btnInnerText={<IoCloseSharp className={'inline'}/>}
+                        btnStyle={'absolute right-2 top-1 hover:bg-gray-300 py-2 px-2 rounded-lg cursor-pointer'}
+                        btnType={'button'}
+                        handleClick={()=>setFilterState(false)}
+                        />
                         <p>filter</p>
 
                         <form>
@@ -154,16 +165,29 @@ function SearchPage(){
                             <input type={'radio'} name={'sort'} value={'by_relevance'} onChange={handleCheck}></input>
                             <label> Sort By Relevance </label><br></br>
 
+                            <select name={"category"} value={category} className={"border-1 py-1 w-[100%] mt-2 rounded-lg"} onChange={handleCheck}>
+                                <option value={"undefined"}> -- Select Category -- </option>
+                                <optgroup label={"travel"}>
+                                    <option value={"flights"}>Flights</option>
+                                    <option value={"buses"}>Buses</option>
+                                </optgroup>
+                                <optgroup label={"non travel"}>
+                                    <option value={"stays"}>Apartment</option>
+                                    <option value={"activities"}>Activities</option>
+                                </optgroup>
+
+                            </select>
+
                         </form>
 
-                    </div>
+                    </div>}
                 </div>
 
             </div>
 
             <div className={'lg:flex justify-evenly items-start'}>
 
-                <div className={'hidden lg:block w-[20%] h-[100vh] pt-5 bg-gray-200 rounded-xl px-2 box-border fixed left-0'}>
+                <div className={'hidden lg:block w-[20%] h-[100vh] bg-gray-200 rounded-xl px-2 box-border fixed left-0'}>
 
                     <Input
                     inputType={'text'}
@@ -173,7 +197,10 @@ function SearchPage(){
 
                     <Button
                     btnInnerText={value.icons[0].icon}
-                    btnStyle={'absolute top-6 right-3 bg-blue-600 py-1 px-4 rounded-xl cursor-pointer'}/>
+                    btnType={"button"}
+                    btnStyle={'absolute top-6 right-3 bg-blue-600 py-1 px-4 rounded-xl cursor-pointer'}
+                    handleClick={()=>handleSearch(searchText)}
+                    />
 
                     <br></br>
                     <br></br>
@@ -202,6 +229,19 @@ function SearchPage(){
 
                             <input type={'radio'} name={'sort'} value={'by_relevance'} onChange={handleCheck}></input>
                             <label> Sort By Relevance </label>
+
+                            <select name={"category"} value={category} className={"border-1 py-1 w-[100%] mt-2 rounded-lg"} onChange={handleCheck}>
+                                <option value={"undefined"}> -- Select Category -- </option>
+                                <optgroup label={"travel"}>
+                                    <option value={"flights"}>Flights</option>
+                                    <option value={"buses"}>Buses</option>
+                                </optgroup>
+                                <optgroup label={"non travel"}>
+                                    <option value={"stays"}>Apartment</option>
+                                    <option value={"activities"}>Activities</option>
+                                </optgroup>
+
+                            </select>
 
                         </form>
 
