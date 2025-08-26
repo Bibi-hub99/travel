@@ -53,3 +53,15 @@ export const makeBooking = async({serviceID,jwtToken,...bookingInfo}) => {
     const response = axios.put(`${baseURL}/protected/booking/service/${serviceID}`,{...bookingInfo},{headers:{Authorization:jwtToken}})
     return response
 }
+
+
+export const findServiceBookings = async ({jwtToken}) => {
+
+    try{
+        const response = axios.get(`${baseURL}/protected/bookings/services`,{headers:{Authorization:jwtToken}})
+        return response
+    }catch(err){
+        console.log(err)
+    }
+
+}

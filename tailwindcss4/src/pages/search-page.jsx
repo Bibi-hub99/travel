@@ -187,7 +187,7 @@ function SearchPage(){
 
             <div className={'lg:flex justify-evenly items-start'}>
 
-                <div className={'hidden lg:block w-[20%] h-[100vh] bg-gray-200 rounded-xl px-2 box-border fixed left-0'}>
+                <div className={'hidden lg:block w-[20%] h-[100vh] pt-5 bg-gray-200 rounded-xl px-2 box-border fixed left-0'}>
 
                     <Input
                     inputType={'text'}
@@ -268,8 +268,9 @@ function SearchPage(){
                             city={each.location.city}
                             price={each.price}
                             description={each.description}
+                            isRelative={true}
                             serviceURL={``}
-                            bookingURL={``}
+                            bookingURL={`../../booking/service/booking-type/${each._id}?searchTerm=${searchTerm}&skip=${skip}&limit=${limit}&category=${category}&minFilter=${minFilter}&midFilter=${midFilter}&highFilter=${highFilter}&maxFilter=${maxFilter}&sort=${sort}&bookingType=${each.category}`}
                             imageStyle={'h-full w-full object-cover rounded-xl'}
                             infoStyle={'py-2 px-1 font-bold'}
                             />
@@ -283,8 +284,9 @@ function SearchPage(){
                             price={each.price}
                             depart={`${each.location.country}, ${each.location.city}, ${each.uniqueFeatures.tripFromAddress.streetName}, ${each.uniqueFeatures.tripFromAddress.postCode}`}
                             arrival={`${each.uniqueFeatures.tripToAddress.country}, ${each.uniqueFeatures.tripToAddress.city}, ${each.uniqueFeatures.tripToAddress.streetName}, ${each.uniqueFeatures.tripToAddress.postCode}`}
+                            isRelative={true}
                             serviceURL={``}
-                            bookingURL={``}
+                            bookingURL={`../../booking/service/booking-type/${each._id}?searchTerm=${searchTerm}&skip=${skip}&limit=${limit}&category=${category}&minFilter=${minFilter}&midFilter=${midFilter}&highFilter=${highFilter}&maxFilter=${maxFilter}&sort=${sort}&bookingType=${each.category}`}
                             imageStyle={'h-full w-full object-cover rounded-xl'}
                             infoStyle={'py-4 px-2 font-bold'}/>
                         }):<p>No services found</p>

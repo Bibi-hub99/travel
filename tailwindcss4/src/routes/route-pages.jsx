@@ -9,6 +9,7 @@ import UserSignUp from "../pages/user-sign-form"
 import {homeRequests} from "../crud/home-requests"
 import {findServices} from "../crud/booking"
 import BookingService from "../pages/booking-service"
+import PaymentSuccess from "../pages/payment-success"
 
 
 const BookingPage = lazy(()=>import("../pages/booking-page"))
@@ -30,6 +31,7 @@ const ProviderLayout = lazy(()=>import("../layout/provider-layout"))
 const ViewServices = lazy(()=>import("../provider-pages/view-services"))
 const CommentsPage = lazy(()=>import("../pages/comments-page"))
 const SimilarPage = lazy(()=>import("../pages/similar-page"))
+const BookingsPage = lazy(() =>import("../provider-pages/bookings"))
 
 const routerPages = createBrowserRouter([
     {
@@ -249,9 +251,21 @@ const routerPages = createBrowserRouter([
                         <ViewServices/>
                     </Suspense>
                 )
+            },
+            {
+                path:"bookings",
+                element:(
+                    <BookingsPage/>
+                )
             }
+
         ]
     },
+    {
+        path:"payment-success",
+        element:<PaymentSuccess/>
+    },
+
     {
         path:'*',
         element:<h1>Page not found</h1>

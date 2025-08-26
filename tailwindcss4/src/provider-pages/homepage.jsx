@@ -29,6 +29,13 @@ function HomePage(){
                 urlLink={'adminstrator'}/>
 
                 <OptionCard
+                icon={value.icons[17].icon}
+                title={'Bookings'}
+                description={'Track Bookings'}
+                bgColor={'bg-red-500'}
+                urlLink={'bookings'}/>
+
+                <OptionCard
                 icon={value.icons[16].icon}
                 title={'My Profile'}
                 description={'View/Edit Profile'}
