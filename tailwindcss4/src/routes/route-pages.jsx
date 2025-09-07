@@ -32,6 +32,8 @@ const ViewServices = lazy(()=>import("../provider-pages/view-services"))
 const CommentsPage = lazy(()=>import("../pages/comments-page"))
 const SimilarPage = lazy(()=>import("../pages/similar-page"))
 const BookingsPage = lazy(() =>import("../provider-pages/bookings"))
+const ForgotPassword = lazy(()=>import("../pages/forgot-password"))
+const RecoverPassword = lazy(()=>import("../pages/recover-password"))
 
 const routerPages = createBrowserRouter([
     {
@@ -264,6 +266,24 @@ const routerPages = createBrowserRouter([
     {
         path:"payment-success",
         element:<PaymentSuccess/>
+    },
+
+    {
+        path:"forgot-password",
+        element:(
+            <Suspense fallback={<Loading/>}>
+                <ForgotPassword/>
+            </Suspense>
+        )
+    },
+
+    {
+        path:"recover-password",
+        element:(
+            <Suspense fallback={<Loading/>}>
+                <RecoverPassword/>
+            </Suspense>
+        )
     },
 
     {

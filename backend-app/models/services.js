@@ -11,8 +11,14 @@ const serviceSchema = new mongoose.Schema({
     category:{type:String,required:true},
     price:{type:Number,required:true},
     location:{
-        country:String,
-        city:String
+        country:{
+            type:String,
+            set:(v)=>v.toUpperCase()
+        },
+        city:{
+            type:String,
+            set:(v)=>v.toUpperCase()
+        }
     },
     uniqueFeatures:{
 

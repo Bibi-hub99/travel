@@ -1,7 +1,7 @@
 const userModel = require("../models/users")
 const {createPassHash,comparePassHash} = require("../utils/password-utils")
 const {createPayload} = require("../jwt-token/jwt-issuer")
-
+const pinModel = require("../models/pins")
 
 
 const createUserAccount = async(req,res,next) => {
@@ -104,10 +104,71 @@ const updateInformation = async (req,res,next) => {
     
 }
 
+const forgotPassword = async (req,res,next) => {
+
+    try{
+
+        const {email} = req.body
+        const OTP = []
+
+        const user = await userModel.findOne({email:email})
+
+        if(user){
+
+            while(OTP.length < 5){
+
+                const random = Math.floor(Math.random() * 10)
+                OTP.push(random)
+
+            }
+
+            let OTP_FORMAT = ''
+            
+            for (let i=0; i < OTP.length;i++){
+                OTP_FORMAT =  OTP_FORMAT + OTP[i]
+            }
+
+            const pinHash = await createPassHash(OTP_FORMAT,10)
+
+            const newPin = new pinModel({
+                pin:pinHash
+            })
+
+            await newPin.save()
+            
+            setTimeout(async()=>{
+                await pinModel.deleteOne({
+                    _id:newPin._id
+                })
+            },180000)
+
+            res.status(200).json({success:true,message:"pin created"})
+
+        }
+
+
+    }catch(err){
+        console.log(err)
+    }
+
+}
+
+const createNewPassword = async(req,res,next) => {
+
+    try{
+        const {email,newPassword} = req.body
+        console.log(email,newPassword)
+    }catch(err){
+        console.log(err)
+    }
+
+}
+
 module.exports = {
     createUserAccount,
     userLogin,
     findAccountType,
     getProfileInformation,
-    updateInformation
+    updateInformation,
+    forgotPassword
 }

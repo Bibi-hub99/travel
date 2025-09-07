@@ -32,3 +32,9 @@ export const updateInformation = async ({jwtToken,...updateObj}) => {
     const response = await axios.put(`${baseURL}/protected/accounts/account/update-information`,{...updateObj},{headers:{Authorization:jwtToken}})
     return response
 }
+
+export const forgotPassword = async (email) => {
+    const response = await axios.post(`${baseURL}/accounts/account/forgot-password`,{email})
+    return response
+
+}

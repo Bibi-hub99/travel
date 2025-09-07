@@ -1,3 +1,5 @@
+const PK_TEST = import.meta.env.VITE_PK_TEST
+
 import {bookService,makeBooking} from "../crud/booking"
 import {isLoggedIn} from "../utils/auth"
 import {useEffect,useState} from "react"
@@ -69,7 +71,8 @@ function BookingService(){
 
         try{
 
-            const stripe = await loadStripe(import.meta.env.VITE_PK_TEST)
+
+            const stripe = await loadStripe(PK_TEST)
             const {data} = await makeBooking({serviceID,jwtToken,...bookingInfo})
 
             if(data.success !== "false" && data.success !== false){
