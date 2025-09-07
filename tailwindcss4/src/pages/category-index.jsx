@@ -42,6 +42,7 @@ function CategoryIndex(){
             try{
                 setIsLoading(true)
                 const {data} = await findByCategory(searchText,'stays',0,10)
+                console.log(data)
                 setServicesOffered(data.services)
                 setPrevIndex(0)
                 setPrevSlide(0)

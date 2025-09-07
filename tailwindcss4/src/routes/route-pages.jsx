@@ -9,6 +9,7 @@ import UserSignUp from "../pages/user-sign-form"
 import {homeRequests} from "../crud/home-requests"
 import {findServices} from "../crud/booking"
 import BookingService from "../pages/booking-service"
+import PaymentSuccess from "../pages/payment-success"
 
 
 const BookingPage = lazy(()=>import("../pages/booking-page"))
@@ -30,6 +31,7 @@ const ProviderLayout = lazy(()=>import("../layout/provider-layout"))
 const ViewServices = lazy(()=>import("../provider-pages/view-services"))
 const CommentsPage = lazy(()=>import("../pages/comments-page"))
 const SimilarPage = lazy(()=>import("../pages/similar-page"))
+const BookingsPage = lazy(() =>import("../provider-pages/bookings"))
 
 const routerPages = createBrowserRouter([
     {
@@ -117,7 +119,7 @@ const routerPages = createBrowserRouter([
                 path:'similar-items',
                 element:(
                     <Suspense fallback={<Loading/>}>
-                        <SimilarPage/>
+                        <SimilarPage isRelative={true} serviceURL={'../..'} bookingURL={'../../../booking-type'}/>
                     </Suspense>
                 )
             }
@@ -127,11 +129,11 @@ const routerPages = createBrowserRouter([
         //we provide false on urlLink so the routing which will be applied is the one we defined
         //not one passed as props since we passed false and isRelative we give it true for route to be relative
         path:'booking/categories/service/information/:serviceID',
-        /*element:(
+        element:(
             <Suspense fallback={<Loading/>}>
-                <SingleServicePage demo={'good'}/>
+                <SingleServicePage bookingURL={'../../../../service/booking-type'} conditional1={'../../..'} conditional2={'../../..'} conditional3={'../../..'} isRelative={true}/>
             </Suspense>
-        ),*/
+        ),
         children:[
             {
                 index:true,
@@ -153,7 +155,7 @@ const routerPages = createBrowserRouter([
                 path:"similar-items",
                 element:(
                     <Suspense fallback={<Loading/>}>
-                        <SimilarPage bookingURL={'../../booking/service/booking-type'}/>
+                        <SimilarPage isRelative={true} serviceURL={'../..'} bookingURL={'../../../../../service/booking-type'}/>
                     </Suspense>
                 )
             }
@@ -249,9 +251,21 @@ const routerPages = createBrowserRouter([
                         <ViewServices/>
                     </Suspense>
                 )
+            },
+            {
+                path:"bookings",
+                element:(
+                    <BookingsPage/>
+                )
             }
+
         ]
     },
+    {
+        path:"payment-success",
+        element:<PaymentSuccess/>
+    },
+
     {
         path:'*',
         element:<h1>Page not found</h1>

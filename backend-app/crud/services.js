@@ -72,8 +72,9 @@ const findSingleService = async(req,res,next)=>{
 }
 
 const queryServices = async(req,res,next) => {
+
     try{
-        console.log(req.query.sort)
+
         const queryObj = {}
         queryObj.$text = {$search: `\"${req.query.searchTerm}\"`}
         const filterArr = []
@@ -109,7 +110,7 @@ const queryServices = async(req,res,next) => {
             if(sort === "by_name"){
                 queryFinal = queryFinal.find({}).sort({title:1})
             }else if (sort === 'by_price_asc'){
-                queryFinal = queryFinal.find({}).sort({title:1})
+                queryFinal = queryFinal.find({}).sort({price:1})
             }else if (sort === 'by_price_des'){
                 queryFinal = queryFinal.find({}).sort({price:-1})
             }
@@ -123,6 +124,7 @@ const queryServices = async(req,res,next) => {
         console.log(err)
         next(err)
     }
+    
 }
 
 const addService = async (req,res,next) => {

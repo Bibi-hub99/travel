@@ -5,11 +5,15 @@ import ServiceStayCard from "../components/service-staycard"
 import ServiceTravelCard from "../components/services-travelcard"
 import Pagination from "../components/pagination"
 import {paginateServices} from "../crud/booking"
+import {addFavorite} from "../crud/favorites"
+import {useMyContext} from "../context/context"
 
 function AllServicesPage(){
 
 
     //const {services} = useLoaderData()
+
+    const [value,jwtToken,setJwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
 
     const [servicesOffered,setServicesOffered] = useState([])
     const [searchParams,setSearchParams] = useSearchParams()
@@ -67,6 +71,16 @@ function AllServicesPage(){
 
     }
 
+    const handleAddFav = async(serviceID) => {
+        //adds favorite
+        try{
+            const {data} = await addFavorite({serviceID,jwtToken})
+            console.log(data)
+        }catch(err){
+            console.log(err)
+        }
+    }
+
 
     return (
         //<Suspense fallback={<ComponentLoader/>}>
@@ -107,7 +121,9 @@ function AllServicesPage(){
                                             serviceURL={`service/information/${each._id}?serviceType=${each.category}&view=booking&prevIndex=${prevIndex}&prevSlide=${prevSlide}`}
                                             bookingURL={`service/booking-type/${each._id}?bookingType=${each.category}`}
                                             imageStyle={'h-full w-full object-cover rounded-xl'}
-                                            infoStyle={'py-2 px-1 font-bold'}/>
+                                            infoStyle={'py-2 px-1 font-bold'}
+                                            handleAddFav={()=>handleAddFav(each._id)}
+                                            />
                                             :
                                             
                                             <ServiceTravelCard
@@ -122,7 +138,9 @@ function AllServicesPage(){
                                             serviceURL={`service/information/${each._id}?serviceType=${each.category}&view=booking&baseBookingURL=${true}&prevIndex=${prevIndex}&prevSlide=${prevSlide}`}
                                             bookingURL={`service/booking-type/${each._id}?bookingType=${each.category}`}
                                             imageStyle={'h-full w-full object-cover rounded-xl'}
-                                            infoStyle={'py-4 px-2 font-bold'}/>
+                                            infoStyle={'py-4 px-2 font-bold'}
+                                            handleAddFav={()=>handleAddFav(each._id)}
+                                            />
                                         )
                                     })
                                 :<p>No Services Found</p>}

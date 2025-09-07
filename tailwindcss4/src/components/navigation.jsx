@@ -8,13 +8,15 @@ function Navigation(props){
     const location = useLocation()
 
 
-    const [value,jwtToken,setjwtToken,expIn,setExpIn] = useMyContext()
-    const [userLoggedIn,setUserLoggedIn] = useState(false)
+    const [value,jwtToken,setjwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
+    const [userLoggedIn,setUserLoggedIn] = useState(false)//begins at false to restrict content user can view or see
+    const [userType,setUserType] = useState(accountType)//refers to the account type of the user for authorizing what screen the user sees
 
     useEffect(()=>{
 
         setUserLoggedIn(isLoggedIn(expIn))
-        console.log(isLoggedIn(expIn))
+        //running a fn for checking if user is logged using moment checking if the moment is before or after
+        setUserType(accountType)//expliclity setting the user account type everytime the routing or location changes
     },[useLocation])
 
     //checks if user is logged in and decide the links to route to
@@ -54,7 +56,7 @@ function Navigation(props){
                     <NavLink to={'.'} className={({isActive}) => isActive ? activeLink:inActiveLink}>Home</NavLink>
                     {mapsLinks}
                     {
-                        <NavLink to={userLoggedIn ? 'account':'login'} className={({isActive}) => isActive ? activeLink:inActiveLink}>{userLoggedIn ? icons[4].icon:icons[3].icon}</NavLink>
+                        <NavLink to={userLoggedIn ? userType === 'client' ? 'client-account':'service-provider' : 'login'} className={({isActive}) => isActive ? activeLink:inActiveLink}>{userLoggedIn ? icons[4].icon:icons[3].icon}</NavLink>
                     }
                 </div>
 

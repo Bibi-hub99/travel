@@ -25,11 +25,14 @@ serviceSchema.statics.findByCategory = async function findByCategory(queryObj,sk
     return services
 }
 
+//finds documents which match pass the queryFiltering
 serviceSchema.statics.searchServices = async function searchServices(queryObj){
     const services = await this.find(queryObj)
     return services
 }
 
+
+//finds one document, first one to match the filter
 serviceSchema.statics.findSingleService = async function findSingleService(id){
     const service = await this.findById(id)
     return service
@@ -41,7 +44,6 @@ serviceSchema.methods.findSimilar = async function findSimilar(){
     return services
 }
 
-serviceSchema.get()
 
 const serviceModel = mongoose.model("services",serviceSchema,"services")
 

@@ -49,6 +49,8 @@ function LoginPage(){
             const bearerToken = data.payload.token
             const tokenValidity = moment().add(expIn, 'days')
             
+            console.log(tokenValidity)
+
             const expireIn = tokenValidity.valueOf()
 
             setJwtToken(bearerToken)

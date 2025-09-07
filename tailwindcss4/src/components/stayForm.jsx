@@ -2,8 +2,14 @@
 import Input from "./input"
 import Button from "./button"
 import Image from "./image"
+import moment from "moment"
 
 function StayForm(props){
+
+    const serviceID = props.serviceID
+    const jwtToken = props.jwtToken
+    const bookingInfo = props.bookingInfo
+
 
     return (
         <div className={'w-[98%] md:w-[70%] lg:w-[50%]'}>
@@ -18,35 +24,45 @@ function StayForm(props){
                 <div className={'w-[60%] p-1 box-border font-medium'}>
                     <p>{props.serviceTitle}</p>
                     <br></br>
-                    <p>R{props.servicePrice}</p>
+                    <p>$ {props.servicePrice}</p>
                 </div>
 
             </div>
+
             <br></br>
+
+            <div className={'bg-white p-3 box-border rounded-xl'}>
+                <p>Total : ${props.totalPrice}</p>
+            </div>
+
+            <br></br>
+
             <div className={'bg-white p-2 box-border rounded-xl font-bold shadow-black shadow-lg/3'}>
 
                 <div className={'shadow-xl/2'}>
                     <label>check in:</label>
-                    <Input
-                    inputType={'date'}
-                    inputName={'check_in_date'}
-                    inputChange={props.inputChange}
-                    inputStyle={'border-1 w-[100%] py-2 px-2 box-border rounded-xl'}/>
+                    <input
+                    type={'date'}
+                    min={props.minDateCheckIn}
+                    name={'check_in_date'}
+                    onChange={props.inputChange}
+                    className={'border-1 w-[100%] py-2 px-2 box-border rounded-xl'}/>
                     <br></br>
                     <br></br>
                     <label>check out:</label>
-                    <Input
-                    inputType={'date'}
-                    inputName={'check_out_date'}
-                    inputChange={props.inputChange}
-                    inputStyle={'border-1 w-[100%] py-2 px-2 box-border rounded-xl'}/>
+                    <input
+                    type={'date'}
+                    min={props.minDateCheckOut}
+                    name={'check_out_date'}
+                    onChange={props.inputChange}
+                    className={'border-1 w-[100%] py-2 px-2 box-border rounded-xl'}/>
                     <br></br>
                     <br></br>
                     <div className={'text-center'}>
                         <Button
                         btnInnerText={'Book'}
                         btnStyle={'bg-black text-white py-2 px-4 rounded-xl cursor-pointer'}
-                        handleClick={()=>props.makeABooking(props.serviceID,props.jwtToken)}/>
+                        handleClick={props.makeABooking}/>
                     </div>
 
                 </div>
