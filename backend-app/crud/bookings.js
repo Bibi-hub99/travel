@@ -1,4 +1,5 @@
-const stripe = require("stripe")(process.env.TEST_SECRETE)
+const testSecret = process.env.TEST_SECRETE
+const stripe = require("stripe")(testSecret)
 const bookingModel = require("../models/bookings")
 const serviceModel = require("../models/services")
 const {sendMail} = require("../utils/email")
