@@ -21,6 +21,8 @@ import { IoBuildOutline } from "react-icons/io5";
 import { CiLogout } from "react-icons/ci";
 import { GoBriefcase } from "react-icons/go";
 import { MdOutlineTravelExplore } from "react-icons/md";
+import { RiAdminFill } from "react-icons/ri";
+import { LuHistory } from "react-icons/lu";
 
 
 
@@ -125,6 +127,12 @@ function Context({children}){
         },
         {
             icon:<MdOutlineTravelExplore className={'inline text-[1.2rem]'}/>
+        },
+        {
+            icon:<RiAdminFill className={"inline"}/>
+        },
+        {
+            icon:<LuHistory className={"inline"}/>
         }
     ]
     })

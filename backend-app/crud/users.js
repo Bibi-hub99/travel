@@ -109,6 +109,7 @@ const forgotPassword = async (req,res,next) => {
     try{
 
         const {email} = req.body
+        console.log(email)
         const OTP = []
 
         const user = await userModel.findOne({email:email})
@@ -128,21 +129,24 @@ const forgotPassword = async (req,res,next) => {
                 OTP_FORMAT =  OTP_FORMAT + OTP[i]
             }
 
+            console.log(OTP_FORMAT)
+
             const pinHash = await createPassHash(OTP_FORMAT,10)
 
             const newPin = new pinModel({
+                userID:user._id,
                 pin:pinHash
             })
 
-            await newPin.save()
+            const newPinSaved = await newPin.save()
             
             setTimeout(async()=>{
-                await pinModel.deleteOne({
-                    _id:newPin._id
-                })
+                await pinModel.findByIdAndDelete(newPinSaved._id)
             },180000)
 
-            res.status(200).json({success:true,message:"pin created"})
+            res.status(200).json({success:true,otp_id:newPinSaved._id,message:"pin created"})
+
+        }else{
 
         }
 
@@ -153,11 +157,58 @@ const forgotPassword = async (req,res,next) => {
 
 }
 
-const createNewPassword = async(req,res,next) => {
+const verifyOtp = async (req,res,next) => {
 
     try{
-        const {email,newPassword} = req.body
-        console.log(email,newPassword)
+
+        const {id,otp} = req.body
+        let OTP_FORMAT = ''
+        for (let i = 0; i <otp.length; i++){
+            OTP_FORMAT = OTP_FORMAT + otp[i]
+        }
+
+        const findDoc = await pinModel.findById(id)
+
+
+        if(findDoc){
+
+            const isValid = await comparePassHash(OTP_FORMAT,findDoc.pin)
+
+            if(isValid){
+                return  res.status(200).json({success:true,userID:findDoc.userID,isValid:isValid})
+            }else{
+                return res.status(201).json({success:false})
+            }
+
+        }else{
+            return res.status(201).json({success:false,message:"invalid otp"})
+        }
+
+    }catch(err){
+        console.log(err)
+    }
+
+}
+
+const updatePassword = async(req,res,next) => {
+
+
+    try{
+
+        const {password,confirm_password,userID} = req.body
+        const user = await userModel.findById(userID)
+
+        if(password === confirm_password){
+            const passHash = await createPassHash(password,10)
+            user.passHash = passHash
+            user.markModified("passHash")
+            await user.save()
+            console.log(1000)
+        }else{
+
+        }
+
+
     }catch(err){
         console.log(err)
     }
@@ -170,5 +221,7 @@ module.exports = {
     findAccountType,
     getProfileInformation,
     updateInformation,
-    forgotPassword
+    forgotPassword,
+    updatePassword,
+    verifyOtp
 }

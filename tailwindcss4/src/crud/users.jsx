@@ -28,7 +28,6 @@ export const getProfileInformation = async(jwtToken) => {
 }
 
 export const updateInformation = async ({jwtToken,...updateObj}) => {
-    console.log(updateObj)
     const response = await axios.put(`${baseURL}/protected/accounts/account/update-information`,{...updateObj},{headers:{Authorization:jwtToken}})
     return response
 }
@@ -37,4 +36,14 @@ export const forgotPassword = async (email) => {
     const response = await axios.post(`${baseURL}/accounts/account/forgot-password`,{email})
     return response
 
+}
+
+export const verifyOtp = async (id,otp) => {
+    const response = await axios.put(`${baseURL}/accounts/account/verify-otp`,{id,otp})
+    return response
+}
+
+export const updatePassword = async ({password,confirm_password,userID}) => {
+    const response = await axios.put(`${baseURL}/accounts/account/update-password`,{password,confirm_password,userID})
+    return response
 }

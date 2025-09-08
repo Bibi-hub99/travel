@@ -34,6 +34,7 @@ const SimilarPage = lazy(()=>import("../pages/similar-page"))
 const BookingsPage = lazy(() =>import("../provider-pages/bookings"))
 const ForgotPassword = lazy(()=>import("../pages/forgot-password"))
 const RecoverPassword = lazy(()=>import("../pages/recover-password"))
+const AccountPage = lazy(()=>import("../pages/account-page"))
 
 const routerPages = createBrowserRouter([
     {
@@ -91,6 +92,14 @@ const routerPages = createBrowserRouter([
                     }
                 ]
             },
+            {
+                path:"client-account",
+                element:(
+                    <Suspense fallback={<Loading/>}>
+                        <AccountPage/>
+                    </Suspense>
+                )
+            }
         ]
     },
     {

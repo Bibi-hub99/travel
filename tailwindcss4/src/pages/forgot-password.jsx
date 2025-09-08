@@ -2,6 +2,7 @@
 import Input from "../components/input"
 import Button from "../components/button"
 import {useState} from "react"
+import {useNavigate} from "react-router-dom"
 import {forgotPassword} from "../crud/users"
 
 function ForgotPassword(){
@@ -12,11 +13,15 @@ function ForgotPassword(){
         message:""
     })
 
+    //for redirecting user to the new create new password page
+    //we use the id for the temporary document in the database to locate the session
+    const navigate = useNavigate()
+
     const handleForgotPassword = async() => {
 
         try{
             const {data} = await forgotPassword(emailInput)
-            console.log(data)
+            navigate(`../recover-password?session_id=${data.otp_id}`)
         }catch(err){
             console.log(err)
         }

@@ -281,10 +281,11 @@ const deleteService = async (req,res,next) => {
 }
 
 const searchTravelTickets = async (req,res,next) => {
+
     try{
         let {depart,arrival,category,time} = req.query
-        depart = `${depart}`.slice(0,1).toUpperCase() + `${depart}`.slice(1)
-        arrival = `${arrival}`.slice(0,1).toUpperCase() + `${arrival}`.slice(1)
+        depart = `${depart.toUpperCase()}`
+        arrival = `${arrival.toUpperCase()}`
 
         console.log(category)
 
@@ -301,6 +302,7 @@ const searchTravelTickets = async (req,res,next) => {
     }catch(err){
         console.log(err)
     }
+    
 }
 
 module.exports = {

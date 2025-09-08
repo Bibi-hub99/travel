@@ -20,7 +20,7 @@ const createPayload = (user)=>{
         accountType:accountType
     }
 
-    const token = jsonwebtoken.sign(payload,privateKey,{expiresIn:'1d',algorithm:"RS256"})
+    const token = jsonwebtoken.sign(payload,privateKey,{expiresIn:"1d",algorithm:"RS256"})
     return {
         token:`Bearer ${token}`,
         expIn:expireIn
