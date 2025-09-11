@@ -2,7 +2,7 @@ const userModel = require("../models/users")
 const {createPassHash,comparePassHash} = require("../utils/password-utils")
 const {createPayload} = require("../jwt-token/jwt-issuer")
 const pinModel = require("../models/pins")
-
+const jsonwebtoken = require("jsonwebtoken")
 
 const createUserAccount = async(req,res,next) => {
 
@@ -43,14 +43,14 @@ const userLogin = async(req,res,next) => {
 
         const {email,password} = req.body
         const userAccount = await userModel.findOne({email:email})
-
         
         if(!userAccount){
             //call error if no account matches
             next(new Error("account not found, wrong credentials!"))
         }else{
             //handling hash comparing logic
-            const isValid = await comparePassHash(password,userAccount.passHash)            
+            const isValid = await comparePassHash(password,userAccount.passHash)
+            console.log(isValid)           
             if(isValid){
                 const payload = createPayload(userAccount)
                 return res.status(200).json({success:true,payload:payload,accountType:userAccount.accountType})
@@ -74,10 +74,34 @@ const findAccountType = async(req,res,next) => {
 }
 
 const getProfileInformation = async (req,res,next) => {
-    const profileInformation = req.user
-    delete profileInformation._id
-    delete profileInformation.passHash
+
+    const {email,accountType} = req.user
+
+    let profileInformation = {
+        email,
+        accountType
+    }
+
+    if(accountType === "service_provider"){
+
+        const {firstNames,surname,telephone,gender,id_number} = req.user
+
+        profileInformation = {
+
+            email,
+            firstNames,
+            surname,
+            telephone,
+            gender,
+            id_number,
+            accountType
+
+        }
+
+    }
+
     res.status(200).json({success:true,profileInformation:profileInformation})
+
 }
 
 const updateInformation = async (req,res,next) => {
@@ -109,7 +133,6 @@ const forgotPassword = async (req,res,next) => {
     try{
 
         const {email} = req.body
-        console.log(email)
         const OTP = []
 
         const user = await userModel.findOne({email:email})
@@ -141,6 +164,7 @@ const forgotPassword = async (req,res,next) => {
             const newPinSaved = await newPin.save()
             
             setTimeout(async()=>{
+                console.log("gggooooooooodddddddd")
                 await pinModel.findByIdAndDelete(newPinSaved._id)
             },180000)
 
@@ -190,24 +214,61 @@ const verifyOtp = async (req,res,next) => {
 
 }
 
+const updateCredentials = async (req, res, next) => {
+
+    try{
+
+        const {name,value} = req.body
+        const findUser = await userModel.findById(req.user._id)
+
+        const profileInformation = {}
+
+        if(name !== "password"){
+                
+            findUser[name] = value
+            findUser.markModified(name)
+            profileInformation["userEmail"] = value
+
+        }else{
+
+            const passHash = await createPassHash(value,10)
+
+            findUser["passHash"] = passHash
+            findUser.markModified("passHash")
+ 
+            profileInformation["userEmail"] = findUser.email
+
+        }
+
+        await findUser.save()
+        res.status(200).json({successs:true,profileInformation:profileInformation})
+    }
+    catch(err){
+
+        console.log(err)
+
+    }
+
+}
+
 const updatePassword = async(req,res,next) => {
 
 
     try{
+
 
         const {password,confirm_password,userID} = req.body
         const user = await userModel.findById(userID)
 
         if(password === confirm_password){
             const passHash = await createPassHash(password,10)
-            user.passHash = passHash
+            user["passHash"] = passHash
             user.markModified("passHash")
             await user.save()
-            console.log(1000)
         }else{
 
         }
-
+        res.status(200).json({success:true})
 
     }catch(err){
         console.log(err)
@@ -223,5 +284,6 @@ module.exports = {
     updateInformation,
     forgotPassword,
     updatePassword,
-    verifyOtp
+    verifyOtp,
+    updateCredentials
 }

@@ -34,8 +34,8 @@ function Navigation(props){
     //common style of navlinks and active navlinks
 
     const commonStyle = 'w-[19%] text-center rounded-md py-2 text-white '
-    const activeLink = commonStyle + 'bg-blue-700 block'
-    const inActiveLink = commonStyle + 'hover:bg-blue-400 '
+    const activeLink = commonStyle + 'bg-blue-500 block'
+    const inActiveLink = commonStyle + 'hover:bg-blue-300 '
 
     const mapsLinks = navLinks.map((each)=>{
         return <NavLink to={each.url} className={({isActive}) => isActive ? activeLink:inActiveLink } key={`navbar-links ${each.id}`}>{each.title}</NavLink>
@@ -44,7 +44,7 @@ function Navigation(props){
 
 
     return (
-        <div className={'bg-blue-500 py-2 rounded-b-md fixed w-[100%] top-0'} style={{zIndex:'20'}}>
+        <div className={'bg-blue-400 py-2 rounded-b-md fixed w-[100%] top-0 font-medium'} style={{zIndex:'20'}}>
 
             <div className={`${containerStyle} flex items-center justify-between`}>
 

@@ -35,6 +35,10 @@ const BookingsPage = lazy(() =>import("../provider-pages/bookings"))
 const ForgotPassword = lazy(()=>import("../pages/forgot-password"))
 const RecoverPassword = lazy(()=>import("../pages/recover-password"))
 const AccountPage = lazy(()=>import("../pages/account-page"))
+const FavoritesPage = lazy(() => import("../pages/favorites"))
+const SecurityPage = lazy(() => import("../pages/security"))
+const HistoryPage = lazy(() => import("../pages/history"))
+const AboutPage = lazy(()=>import("../pages/about"))
 
 const routerPages = createBrowserRouter([
     {
@@ -45,6 +49,14 @@ const routerPages = createBrowserRouter([
                 index:true,
                 loader:homeRequests,
                 element:<Home/>,
+            },
+            {
+                path:"about-us",
+                element:(
+                    <Suspense fallback={<Loading/>}>
+                        <AboutPage/>
+                    </Suspense>
+                )
             },
             {
                 path:'booking',
@@ -98,7 +110,33 @@ const routerPages = createBrowserRouter([
                     <Suspense fallback={<Loading/>}>
                         <AccountPage/>
                     </Suspense>
-                )
+                ),
+                children:[
+                    {
+                        index:true,
+                        element:(
+                            <Suspense fallback={<Loading/>}>
+                                <FavoritesPage/>
+                            </Suspense>
+                        )
+                    },
+                    {
+                        path:"security",
+                        element:(
+                            <Suspense fallback={<Loading/>}>
+                                <SecurityPage/>
+                            </Suspense>
+                        )
+                    },
+                    {
+                        path:"history",
+                        element:(
+                            <Suspense fallback={<Loading/>}>
+                                <HistoryPage/>
+                            </Suspense>
+                        )
+                    }
+                ]
             }
         ]
     },

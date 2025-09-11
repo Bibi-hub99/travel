@@ -18,7 +18,7 @@ function DestinationCard(props){
             {<div className={'location-info'}>
                 <p>{props.destLocation}</p>
                 <p>{props.destCountry}</p>
-                <Link to={`booking/locations?destination=${props.destLocation}`} className={'relative top-[25%] mt-10 block w-[50%] ml-[25%] bg-blue-500 text-center py-3 rounded-full text-white'}>See More <FaLongArrowAltRight className={'inline'}/></Link>
+                <Link to={`booking/locations?destination=${props.destLocation}`} className={'relative top-[25%] mt-10 block w-[50%] ml-[25%] bg-blue-400 hover:bg-blue-300 text-center py-3 rounded-full text-white'}>See More <FaLongArrowAltRight className={'inline'}/></Link>
             </div>}
 
         </div>

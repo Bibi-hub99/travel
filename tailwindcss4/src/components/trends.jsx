@@ -9,9 +9,9 @@ function Trends(props){
 
     return (
         <div className={`${value.containerStyle} ${props.trendContainerStyle}`}>
-            <h2 className={'text-2xl'}>{props.heading}</h2>
+            <h2 className={'text-2xl'} id={props.headingID}>{props.heading}</h2>
             <br></br>
-            <div className={`${props.trendStyle}`}>
+            <div className={`${props.trendStyle}`} id={props.trendStyleID}>
                 {props.children}
             </div>
         </div>

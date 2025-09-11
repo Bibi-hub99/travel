@@ -27,6 +27,7 @@ function CommentsPage(){
         if(comment.trim() !== ""){
 
             try{
+                
                 const {data} = await addComment({
                     serviceID,
                     comment,
@@ -34,6 +35,7 @@ function CommentsPage(){
                 })
                 setComments(data.comments.comments)
                 setComment("")
+                setIsLoading(false)
             }catch(err){
                 console.log(err)
             }
@@ -45,16 +47,20 @@ function CommentsPage(){
     useEffect(()=>{
 
         const fetchComments = async () => {
+
             try{
+
                 setIsLoading(true)
                 const {data} = await getProductData({serviceID,jwtToken})
-                if(data.serviceID){
-                    setComments(data.comments.comments)
-                }
+                setComments(data.comments.comments || [])
                 setIsLoading(false)
+
             }catch(err){
+
                 console.log(err)
+
             }
+
         }
 
         fetchComments()

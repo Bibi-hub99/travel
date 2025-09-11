@@ -6,8 +6,8 @@ function BookingNav(){
     const [value] = useMyContext()
 
     const allLink = 'px-4 py-2 rounded-lg mr-2'
-    const activeLink = 'bg-blue-500 '+allLink
-    const inActiveLink = 'bg-gray-300 '+allLink
+    const activeLink = 'bg-blue-400 text-white '+allLink
+    const inActiveLink = 'bg-gray-300 text-black '+allLink
 
     return (
         <div className={`bg-gray-200 py-3 px-1 box-border rounded-xl`}>

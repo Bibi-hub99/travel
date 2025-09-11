@@ -1,8 +1,10 @@
 import Input from "../components/input"
 import Button from "../components/button"
 import {useState,useEffect} from "react"
-import {useSearchParams} from "react-router-dom"
+import {useSearchParams,useNavigate} from "react-router-dom"
 import {verifyOtp,updatePassword} from "../crud/users"
+import {toast} from "react-toastify"
+
 
 function RecoverPassword(){
 
@@ -18,6 +20,7 @@ function RecoverPassword(){
     const [isValid,setIsValid] = useState(false)
     const [searchParams,setSearchParams] = useSearchParams()
     const [loadingStyle,setLoadingStyle] = useState("hidden")
+    const navigate = useNavigate()
 
     const handleChange = (evt) => {
 
@@ -77,11 +80,9 @@ function RecoverPassword(){
     const handleUpdatePassword = async () => {
 
         try{
-            
             const {password,confirm_password,userID} = newPassword
             const {data} = await updatePassword({password,confirm_password,userID})
-            console.log(data)
-
+            toast.success("password updated successfully",{position:"top-center",progress:false,hideProgressBar:true})
         }catch(err){
             console.log(err)
         }

@@ -2,14 +2,17 @@
 import {useParams,NavLink,Outlet,useSearchParams} from "react-router-dom"
 import {useState,useEffect} from "react"
 import Image from "../components/image"
-import {findSingleService} from "../crud/booking" 
+import {findSingleService} from "../crud/booking"
+import { addFavorite } from "../crud/favorites" 
 import {useMyContext} from "../context/context"
 import Button from "../components/button"
+import { toast } from "react-toastify"
+
 
 function SingleServicePage(props){
 
 
-    const [value] = useMyContext()
+    const [value,jwtToken,setJwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
     const {serviceID} = useParams()
     const [searchParams,setSearchParams] = useSearchParams()
     const [singleService,setSingleService] = useState({})
@@ -119,6 +122,17 @@ function SingleServicePage(props){
         isLoaded = false
     }
 
+    const handleAddFavs = async () => {
+        try{
+            console.log(serviceID,jwtToken)
+            await addFavorite({serviceID,jwtToken})
+            const notify = () => toast.success("service added to favorites",{className:"bg-red-500",hideProgressBar:true,autoClose:2000})
+            notify()
+        }catch(err){
+            console.log(err)
+        }
+    }
+
     return (
         <div>
             {isLoaded && <div>
@@ -131,6 +145,7 @@ function SingleServicePage(props){
                         <Button 
                         btnType={'button'} 
                         btnInnerText={value.icons[13].icon}
+                        handleClick={handleAddFavs}
                         btnStyle={'absolute top-0 right-2 cursor-pointer text-[1.7rem]'}/>
 
                         <NavLink className={'absolute bottom-1 right-1 bg-blue-500 px-5 py-2 rounded-tl-xl rounded-br-xl shadow-black shadow-xl/30 hover:text-white'} to={`${props.bookingURL}/${serviceID}?bookingType=${serviceType}`} relative={props.isRelative ? "path":"route"}>Book Now R{singleService.price} {value.icons[6].icon}</NavLink>

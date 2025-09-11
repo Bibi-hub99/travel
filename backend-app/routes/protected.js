@@ -1,13 +1,12 @@
 //handles protected routes interaction with the db
 const passport = require("passport")
 const serviceModel = require("../models/services")
-const {findAccountType,getProfileInformation,updateInformation} = require("../crud/users")
+const {findAccountType,getProfileInformation,updateCredentials,updatePassword,updateInformation} = require("../crud/users")
 const {isClient,isServiceProvider} = require("../utils/authorization")
 const {addService,getProviderServices,updateService,deleteService} = require("../crud/services")
 const {addComment,getComments} = require("../crud/serviceData")
-const {addFavorite,getFavorites} = require("../crud/favorites")
+const {addFavorite,getFavorites, deleteFavorite} = require("../crud/favorites")
 const {makeBooking,findServiceBookings} = require("../crud/bookings")
-
 
 const express = require("express")
 
@@ -29,11 +28,14 @@ ProtectedRouter.get("/booking/service/:serviceID",passport.authenticate("jwt",{s
 })
 //protected routes for account interaction
 ProtectedRouter.get('/accounts/account/accountType',passport.authenticate('jwt',{session:false,failureRedirect:notAuth1}),findAccountType)
-ProtectedRouter.get('/accounts/account/profile-information',passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),isServiceProvider,getProfileInformation)
+ProtectedRouter.get('/accounts/account/profile-information',passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),/*isServiceProvider,*/getProfileInformation)
 ProtectedRouter.put('/accounts/account/update-information',passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),updateInformation)
+ProtectedRouter.put('/accounts/account/update-credential',passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),updateCredentials)
+ProtectedRouter.put("/account/account/update-password",passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),updatePassword)
 
 ProtectedRouter.get("/bookings/services",passport.authenticate("jwt",{session:false,failureRedirect:"/not-authenticated"}),findServiceBookings)
 ProtectedRouter.put("/booking/service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),makeBooking)
+
 
 
 ProtectedRouter.get("/services/provider-services",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),getProviderServices)
@@ -42,11 +44,12 @@ ProtectedRouter.post("/services/add-service",passport.authenticate("jwt",{sessio
 ProtectedRouter.put("/services/update-service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),updateService)
 ProtectedRouter.delete("/services/delete-service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),deleteService)
 
+
 ProtectedRouter.put("/services/add-comment/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),addComment)
 ProtectedRouter.get("/services/get-comments/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),getComments)
 
-ProtectedRouter.put("/services/favorites/add-favorite/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"not-authenticated"}),addFavorite)
-ProtectedRouter.get("/services/favorites/get-favorites",passport.authenticate("jwt",{session:false,failureRedirect:'not-authenticated'}),getFavorites)
-
+ProtectedRouter.put("/services/favorites/add-favorite/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"/not-authenticated"}),addFavorite)
+ProtectedRouter.get("/services/favorites/get-favorites",passport.authenticate("jwt",{session:false,failureRedirect:'/not-authenticated'}),getFavorites)
+ProtectedRouter.delete("/services/favorites/deleteFavorite/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),deleteFavorite)
 
 module.exports = ProtectedRouter

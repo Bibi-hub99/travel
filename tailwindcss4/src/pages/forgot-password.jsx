@@ -23,7 +23,7 @@ function ForgotPassword(){
             const {data} = await forgotPassword(emailInput)
             navigate(`../recover-password?session_id=${data.otp_id}`)
         }catch(err){
-            console.log(err)
+               
         }
 
     }

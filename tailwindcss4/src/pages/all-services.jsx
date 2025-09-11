@@ -109,7 +109,8 @@ function AllServicesPage(){
                                         return (
                                             each.category === 'stays' || each.category === "activities" ?
                                             <ServiceStayCard
-                                            key={`servicesOffered${each._id}`} 
+                                            key={`servicesOffered${each._id}`}
+                                            id={each._id}
                                             cardStyle={cardStyle} 
                                             imageContainerStyle={imageContainerStyle}
                                             imageURL={each.imageURL}
@@ -127,7 +128,8 @@ function AllServicesPage(){
                                             :
                                             
                                             <ServiceTravelCard
-                                            key={`servicesOffered${each._id}`} 
+                                            key={`servicesOffered${each._id}`}
+                                            id={each._id}
                                             cardStyle={cardStyle}
                                             imageContainerStyle={imageContainerStyle}
                                             imageURL={each.imageURL}

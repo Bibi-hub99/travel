@@ -3,10 +3,27 @@ import Image from "./image"
 import {NavLink} from "react-router-dom"
 import {useMyContext} from "../context/context"
 import Button from "./button"
+import { toast } from "react-toastify"
+import { addFavorite } from "../crud/favorites"
+
 
 function ServiceStayCard(props){
 
-    const [value] = useMyContext()
+    const [value,jwtToken,setJwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
+
+    const handleAddFavs = async() => {
+
+        try{
+            const serviceID = props.id
+            const {data} = await addFavorite({serviceID,jwtToken})
+            console.log(data)
+            const notify = () => toast.success("service added to favorites",{className:"bg-red-500",hideProgressBar:true,autoClose:2000})
+            notify()
+        }catch(err){
+            
+        }
+
+    }
 
     return (
         <div className={props.cardStyle}>
@@ -16,9 +33,9 @@ function ServiceStayCard(props){
                     <p className={'text-[1.2rem]'}>{props.title}</p>
                     <p>{props.country}, {props.city}</p>
                 </div>
-                <Button btnType={'button'} btnStyle={'absolute top-0 right-1 cursor-pointer text-[1.7rem]'} handleClick={props.handleAddFav} btnInnerText={value.icons[13].icon}/>
+                <Button btnType={'button'} btnStyle={'absolute top-0 right-1 cursor-pointer text-[1.7rem]'} handleClick={handleAddFavs} btnInnerText={value.icons[13].icon}/>
                 <NavLink className={'absolute bottom-1 left-1 text-[1.7rem]'} to={props.serviceURL} relative={props.isRelative ? "path":"route"}>{value.icons[14].icon}</NavLink>
-                <NavLink className={'absolute bottom-1 right-1 bg-blue-500 px-5 py-2 rounded-tl-xl rounded-br-xl shadow-black shadow-xl/30 hover:text-white'} to={props.bookingURL} relative={props.isRelative ? "path":"route"}>$ {props.price} {value.icons[6].icon}</NavLink>
+                <NavLink className={'absolute bottom-1 right-1 bg-blue-400 px-5 py-2 rounded-tl-xl rounded-br-xl shadow-black shadow-xl/30 hover:text-white'} to={props.bookingURL} relative={props.isRelative ? "path":"route"}>$ {props.price} {value.icons[6].icon}</NavLink>
 
             </div>
 

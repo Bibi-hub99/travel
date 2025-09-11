@@ -3,6 +3,8 @@ import {Outlet,useNavigate} from "react-router-dom"
 import {useState} from "react"
 import MenuSlider from "../components/menu-slider"
 import MobileSearchForm from "../components/mobileSearch"
+import {ToastContainer} from 'react-toastify';
+import { useEffect } from "react"
 
 
 function Layout(){
@@ -41,6 +43,7 @@ function Layout(){
             <Outlet context={[searchText,handleChange,handleSearch]}/>
             <MenuSlider slideWidth={slideWidth} handleSlideWidth={handleSlideWidth}/>
             <MobileSearchForm showSearchForm={showSearchForm} handleSearch={handleSearch} handleChange={handleChange} inputValue={searchText} showForm={showSearchForm} state={false} toggleForm={toggleForm}/>
+            {/*<ToastContainer/>*/}
         </div>
     )
 
