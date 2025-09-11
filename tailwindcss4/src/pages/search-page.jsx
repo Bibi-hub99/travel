@@ -259,6 +259,7 @@ function SearchPage(){
 
                             return each.category !== "flights" && each.category !== "buses" ?
                             <ServiceStayCard
+                            id={each._id}
                             key={`searchServices${each._id}`}
                             cardStyle={cardStyle}
                             imageContainerStyle={imageContainerStyle}
@@ -276,6 +277,7 @@ function SearchPage(){
                             />
                             :
                             <ServiceTravelCard
+                            id={each._id}
                             key={`servicesSearch${each._id}`}
                             cardStyle={cardStyle}
                             imageContainerStyle={imageContainerStyle}

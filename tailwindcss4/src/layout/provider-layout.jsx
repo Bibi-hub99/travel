@@ -2,18 +2,30 @@ import ProviderNav from "../provider-components/navigation"
 import Dashboard from "../provider-components/dashboard"
 import PageInformation from '../provider-components/page-information'
 import {useMyContext} from "../context/context"
-import {Outlet} from "react-router-dom"
+import {Outlet,useNavigate,useLocation} from "react-router-dom"
 import SliderMenu from "../provider-components/slider-menu"
-import {useState} from "react"
+import { isLoggedServicer } from "../mockups/middleware"
+import {useState,useEffect} from "react"
 
 function ProviderLayout(){
 
-    const [value] = useMyContext()
+    const [value,jwtToken,setJwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
     const [width,setWidth] = useState('0%')
+    const location = useLocation()
 
     const toggleSlideWidth = (width) => {
         setWidth(`${width}%`)
     }
+
+    const navigate = useNavigate()
+    const handleRedirect = (redirectLink) => {
+        navigate(redirectLink)
+    }
+
+    useEffect(()=>{
+        console.log("gggggggggggg")
+        isLoggedServicer(location.pathname,accountType,expIn,handleRedirect,"/login?redirect=true")
+    },[location.pathname])
 
     return (
         <div className={''}>

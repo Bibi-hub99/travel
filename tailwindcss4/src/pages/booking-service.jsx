@@ -43,9 +43,9 @@ function BookingService(){
             setService(data.service)
             setFlashBang(true)
             }catch(err){
-                if(err.status === 401){
-                    navigate('../login',{relative:'route'})
-                }else if(err.status === 403){
+                if(err.status == "401"){
+                    navigate('/login?redirect=true')
+                }else if(err.status == "403"){
                     console.log('user not permitted for resource')
                 }
                console.log(err.message + ' error')
@@ -107,7 +107,7 @@ function BookingService(){
     return (
         <div>
 
-            {flashBang && <div className={'relative h-[100vh] w-full flex flex-col justify-center items-center bg-gray-100'}>
+            {<div className={'relative h-[100vh] w-full flex flex-col justify-center items-center bg-gray-100'}>
                 {
                     searchParams.get("bookingType") === "stays" || searchParams.get("bookingType") === "activities" ?
                     <StayForm

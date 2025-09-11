@@ -42,3 +42,142 @@ body{
   from{transform:rotateZ(0deg)}
   to{transform:rotateZ(360deg)}
 }
+
+.left-anima{
+  position:relative;
+  animation:leftAnima linear forwards;
+  animation-duration:2s;
+  animation-timing-function:ease;
+  color:white;
+}
+
+.middle-anima{
+  position:relative;
+  animation:middleAnima linear forwards;
+  animation-duration:2s;
+  animation-timing-function:ease;
+  color:rgb(20, 17, 218);
+}
+
+.right-anima{
+  display:inline-block; 
+  position:relative;
+  top:5rem;
+  animation:rightAnima linear forwards;
+  animation-delay:2s;
+  animation-duration:2s;
+  opacity:0;
+  animation-timing-function:ease;
+}
+
+.intro-style{
+  text-align:center;
+  top:14px;
+  position:relative;
+  animation:introStyle linear forwards;
+  animation-timeline: view();
+  animation-range-start:contain;
+  animation-range-start:cover;
+  opacity:0;
+}
+
+.flex-cont{
+  display:flex;
+  flex-direction:column;
+  margin:5rem auto 0;
+}
+
+.image-cont{
+  height:300px;
+  width:100%;
+  border:2px solid red;
+  animation:imageAnima linear forwards;
+  animation-timeline:view();
+  animation-range-start:cover;
+  animation-range-end:contain;
+}
+
+.des-cont{
+  animation:desContAnima linear forwards;
+  animation-timeline:view();
+  animation-range-start:cover;
+  animation-range-end:contain;
+  position:relative;
+  padding-top:2rem;
+  opacity:0;
+}
+
+
+
+.service-list{
+  /*display:grid;
+  padding-top:2rem;*/
+
+}
+
+.service-listings{
+  /*padding-top:2rem;*/
+  opacity:0;
+  animation:listingAnima linear forwards;
+  animation-timeline:view();
+  animation-range-start:contain;
+  animation-range-end:contain;
+  height:200px;
+  background-color:green;
+  border-radius:.5rem;
+}
+
+
+.our-mission{
+  position:relative;
+  top:14px;
+}
+
+@media screen and (min-width:1000px){
+    .flex-cont{
+      flex-direction:row;
+      justify-content:space-between;
+    }
+    .image-cont{
+      width:45%;
+    }
+    .des-cont{
+      width:50%;
+      padding-top:0;
+    }
+}
+
+@keyframes leftAnima {
+  from{top:100px;color:blue;opacity:0;text-shadow:10px 2px 2px blue;}
+  to{top:0;color:white;opacity:1;text-shadow:3px 3px 2px rgb(26, 91, 177);}
+}
+
+@keyframes middleAnima {
+  from{top:-100px;color:white;opacity:0;text-shadow:10px 2px 2px blue;}
+  to{top:0;color:blue;opacity:1;text-shadow:3px 3px 2px rgb(26, 91, 177)}
+}
+
+@keyframes rightAnima{
+  from{top:25rem;opacity:.3;opacity:0;text-shadow:10px 2px 2px blue}
+  to{top:5rem;opacity:1;text-shadow:3px 3px 2px rgb(26, 91, 177)}
+}
+
+@keyframes introStyle{
+  0%{opacity:0;top:200px}
+  75%,100%{opacity:1;top:14px;}
+}
+
+@keyframes imageAnima{
+  0%{transform:scale(.5,.5)}
+  75%,100%{transform:scale(1,1)}
+}
+
+@keyframes desContAnima{
+  0%{opacity:.3;letter-spacing:2px}
+  75%,100%{opacity:1;letter-spacing:0;}
+}
+
+@keyframes listingAnima{
+  0%{opacity:.3;transform:scale(.5,.5);}
+  75%,100%{opacity:1;transform:scale(1,1)}
+}

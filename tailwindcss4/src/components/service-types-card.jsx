@@ -13,7 +13,7 @@ function ServiceTypeCard(props){
         <div className={'slider-child'}>
             <Image imageURL={props.imageURL} imageStyle={props.imageStyle}/>
             <div className={'absolute inset-0 flex flex-col items-center justify-center font-bold text-white'}>
-                <Link to={serviceLink} className={'underline text-shadow-black text-shadow-lg hover:no-underline'}>checkout {props.title}</Link>
+                <Link to={serviceLink} className={'underline text-shadow-black text-shadow-lg hover:no-underline hover:text-blue-400'}>checkout {props.title}</Link>
             </div>
         </div>
     )

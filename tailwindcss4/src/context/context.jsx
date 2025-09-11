@@ -23,6 +23,7 @@ import { GoBriefcase } from "react-icons/go";
 import { MdOutlineTravelExplore } from "react-icons/md";
 import { RiAdminFill } from "react-icons/ri";
 import { LuHistory } from "react-icons/lu";
+import { IoMdLock } from "react-icons/io";
 
 
 
@@ -133,6 +134,9 @@ function Context({children}){
         },
         {
             icon:<LuHistory className={"inline"}/>
+        },
+        {
+            icon:<IoMdLock className={"inline"}/>
         }
     ]
     })

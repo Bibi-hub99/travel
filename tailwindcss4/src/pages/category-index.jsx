@@ -146,6 +146,7 @@ function CategoryIndex(){
                         const imageContainerStyle = 'h-[300px] md:h-[200px] relative'
 
                         return <ServiceStayCard 
+                        id={each._id} 
                         key={`servicesCategory${each._id}`} 
                         cardStyle={cardStyle}
                         imageContainerStyle={imageContainerStyle}

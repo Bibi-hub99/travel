@@ -3,13 +3,14 @@ import AddServiceForm from "../provider-components/add-service"
 import {useState} from "react"
 import {addService} from "../crud/services" 
 import {useMyContext} from "../context/context"
+import { useNavigate } from "react-router-dom";
 
 function AddService(){
 
     const [value,jwtToken,setJwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
+    const navigate = useNavigate()
 
     const categories = ['','stays','activities']
-
     const [serviceInfo,setServiceInfo] = useState({
         category:''  
     })
@@ -37,8 +38,8 @@ function AddService(){
             const {data} =  await addService({jwtToken,...serviceInfo})
             console.log(data)
         }catch(err){
-            if(err.status === 404){
-                console.log('404 error')
+            if(err.status == "401"){
+                navigate("/login?redirect=true")
             }
         }
     }

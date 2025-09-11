@@ -266,6 +266,7 @@ export default function DynamicCategory(){
 
                             each.category === 'flights' || each.category === 'buses' ? 
                             <ServiceTravel
+                            id={each._id}
                             key={`servicesOffered-cat${each._id}`}
                             cardStyle={cardStyle}
                             imageContainerStyle={imageContainerStyle}
@@ -284,6 +285,7 @@ export default function DynamicCategory(){
                             :
 
                             <ServiceStayCard
+                            id={each._id}
                             key={`servicesOffered${each._id}`}
                             cardStyle={cardStyle}
                             imageContainerStyle={imageContainerStyle}

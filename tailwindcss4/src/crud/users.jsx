@@ -47,3 +47,9 @@ export const updatePassword = async ({password,confirm_password,userID}) => {
     const response = await axios.put(`${baseURL}/accounts/account/update-password`,{password,confirm_password,userID})
     return response
 }
+
+//prioritizes code reusability we user fieldname for dynamically updating a field in a document in a collection
+export const updateCredentials = async({name,value,jwtToken}) => {
+    const response = await axios.put(`${baseURL}/protected/accounts/account/update-credential`,{name,value},{headers:{Authorization:jwtToken}})
+    return response
+}

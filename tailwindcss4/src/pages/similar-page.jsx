@@ -29,6 +29,7 @@ function SimilarPage(props){
         //we then check if category is any of the ones in the array then render correct component
         return ['stays','activities'].some((each) => each === eachService.category) ? 
         <ServiceStayCard
+        id={eachService._id}
         cardStyle={cardStyle}
         imageContainerStyle={imageContainerStyle}
         imageStyle={'h-full w-full object-cover rounded-xl'}
@@ -46,6 +47,7 @@ function SimilarPage(props){
         />
         :
         <ServiceTravelCard
+        id={eachService._id}
         key={`similar${eachService._id}`}
         cardStyle={cardStyle}
         imageContainerStyle={imageContainerStyle}

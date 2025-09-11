@@ -13,22 +13,22 @@ function ProfileCard(props){
     const [value] = useMyContext()
 
     const tableRowStyle = 'p-2'
-    const blueRow = ' bg-blue-200 text-white'
+    const blueRow = ' bg-blue-400 text-white'
 
     return (
         <div className={'grid grid-cols-1 md:grid-cols-3 gap-2 text-blue-500 font-bold'}>
 
-            <div className={'bg-white shadow-gray-500 shadow-lg md:col-start-1 md:col-end-2 text-center rounded-xl'}>
-                <p className={'text-[10rem]'}>
+            <div className={'bg-white shadow-gray-400 shadow-sm md:col-start-1 md:col-end-2 text-center rounded-xl'}>
+                <p className={'text-[10rem] text-blue-400'}>
                     {value.icons[16].icon}
                 </p>
             </div>
 
-            <div className={'bg-white shadow-gray-500 shadow-lg rounded-xl col-start-1 col-end-2 text-center md:text-left p-2'}>
+            <div className={'bg-white shadow-gray-400 shadow-sm rounded-xl col-start-1 col-end-2 text-center md:text-left p-2'}>
                 <div className={'rounded-xl'}>
                     <Button
                     handleClick={props.handleUpdateForm}
-                    btnStyle={'text-[1.7rem] w-full text-center cursor-pointer hover:bg-blue-500 hover:text-white rounded-xl'}
+                    btnStyle={'text-[1.7rem] w-full text-center cursor-pointer hover:bg-blue-400 hover:text-white rounded-xl'}
                     btnInnerText={<GrEdit className={'inline'}/>}
                     />
                 </div>
@@ -38,7 +38,7 @@ function ProfileCard(props){
                 </div>
             </div>
 
-            <div className={'bg-white shadow-gray-500 shadow-lg rounded-xl md:col-start-2 md:col-end-4 md:row-start-1 md:row-end-3 text-center md:text-left p-2'}>
+            <div className={'bg-white shadow-gray-400 shadow-sm rounded-xl md:col-start-2 md:col-end-4 md:row-start-1 md:row-end-3 text-center md:text-left p-2'}>
                 <table className={'w-[100%] p-2'}>
                     <tbody className={'p-2'}>
 

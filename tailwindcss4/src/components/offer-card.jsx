@@ -13,11 +13,11 @@ function OfferCard(props){
                 <p className={'text-[1rem]'}>{props.offerTitle}</p>
                 <p className={'text-[1.3rem] mb-3'}>{props.offerDescription}</p>
 
-                <div className={'bg-blue-600 absolute right-1 bottom-1 py-2 px-5 rounded-br-xl rounded-tl-xl'}>
+                <div className={'bg-blue-400 absolute right-1 bottom-1 py-2 px-5 rounded-br-xl rounded-tl-xl'}>
                     <p>R1000</p>
                 </div>
 
-                <Link to={`booking/categories/${props.offerCategory}/${props.offerId}`} className={'absolute bottom-1 left-2 py-2 px-5 bg-blue-700 rounded-xl'}>Book Now</Link>
+                <Link to={`booking/categories/${props.offerCategory}/${props.offerId}`} className={'absolute bottom-1 left-2 py-2 px-5 bg-blue-400 rounded-xl'}>Book Now</Link>
                 
             </div>
             
