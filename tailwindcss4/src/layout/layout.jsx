@@ -1,5 +1,5 @@
 import Navigation from "../components/navigation"
-import {Outlet,useNavigate,useMatch,useLocation} from "react-router-dom"
+import {Outlet,useNavigate,ScrollRestoration,useLocation} from "react-router-dom"
 import {useState} from "react"
 import MenuSlider from "../components/menu-slider"
 import MobileSearchForm from "../components/mobileSearch"
@@ -53,6 +53,7 @@ function Layout(){
             <Outlet context={[searchText,handleChange,handleSearch]}/>
             <MenuSlider slideWidth={slideWidth} handleSlideWidth={handleSlideWidth}/>
             <MobileSearchForm showSearchForm={showSearchForm} handleSearch={handleSearch} handleChange={handleChange} inputValue={searchText} showForm={showSearchForm} state={false} toggleForm={toggleForm}/>
+            <ScrollRestoration getKey={(location,matches) => location.pathname}/>
         </div>
     )
 

@@ -2,7 +2,7 @@
 import Input from "../components/input"
 import Button from "../components/button"
 import PasswordBanner from "../components/password-banner"
-import {isEmailValid,isPassValid} from "../utils/validations-utils"
+import {isEmailValid,isPassValid,isIDValid} from "../utils/validations-utils"
 import {createClientAccount} from "../crud/users"
 import {useState} from "react"
 
@@ -41,6 +41,7 @@ function UserSignUp(){
         try{
             const {email,password,accountType} = userData
             if(isEmailValid(email)){
+                console.log(100000)
                 if(isPassValid(password)){
                     const {data} = await createClientAccount({email,password,accountType})
                     console.log(data)
@@ -119,7 +120,7 @@ function UserSignUp(){
 
 
     return (
-        <div>
+        <div className={""}>
             <form name='user-sign' autoComplete={"off"}>
                 <Input
                 inputType={"email"}

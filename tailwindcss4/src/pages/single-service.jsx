@@ -151,7 +151,7 @@ function SingleServicePage(props){
                         handleClick={handleAddFavs}
                         btnStyle={'absolute top-0 right-2 cursor-pointer text-[1.7rem]'}/>
 
-                        <NavLink className={'absolute bottom-1 right-1 bg-blue-500 px-5 py-2 rounded-tl-xl rounded-br-xl shadow-black shadow-xl/30 hover:text-white'} to={`${props.bookingURL}/${serviceID}?bookingType=${serviceType}`} relative={props.isRelative ? "path":"route"}>Book Now R{singleService.price} {value.icons[6].icon}</NavLink>
+                        <NavLink className={'absolute bottom-1 right-1 bg-blue-400 px-5 py-2 rounded-tl-xl rounded-br-xl shadow-black shadow-xl/30 hover:text-white'} to={`${props.bookingURL}/${serviceID}?bookingType=${serviceType}`} relative={props.isRelative ? "path":"route"}>Book Now R{singleService.price} {value.icons[6].icon}</NavLink>
                         <h2 className={'absolute top-1 left-1 text-white text-[1.4rem]'}>{singleService.title}</h2>
                     </div>
                     <br></br>

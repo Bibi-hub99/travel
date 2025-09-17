@@ -10,19 +10,15 @@ function SignUp(){
     const checkLink = ({isActive}) => isActive ? activeLink:inActiveLink
 
     return (
-        <div className={'h-[100vh] flex flex-col justify-center border-1 items-center bg-gray-50'}>
+        <div className={'h-[100vh] fixed w-[100%] flex flex-col justify-center border-1 items-center bg-gray-50 overflow-auto'}>
 
             <div className={'font-medium w-[100%] md:w-[70%] lg:w-[50%]'}>
 
 
-                <div>
-
-                </div>
-
-                <div className={'shadow-gray-400 shadow-xl/30 box-border rounded-xl bg-white'}>
-                    <div className={'rounded-t-xl flex text-center'}>
-                        <NavLink className={checkLink} to={'.'} end>Client</NavLink>
-                        <NavLink className={checkLink} to={'service-provider'}>Service Provider</NavLink>
+                <div className={'shadow-gray-400 shadow-md box-border rounded-xl bg-white'}>
+                    <div className={'rounded-t-xl flex text-center p-2 rounded-lg'}>
+                        <NavLink className={checkLink} to={'.'} end style={{borderRadius:".5rem 0 0 .5rem"}}>Client</NavLink>
+                        <NavLink className={checkLink} to={'service-provider'} style={{borderRadius:"0 .5rem .5rem 0"}}>Service Provider</NavLink>
 
                     </div>
                     <div className={'py-2 px-5'}>

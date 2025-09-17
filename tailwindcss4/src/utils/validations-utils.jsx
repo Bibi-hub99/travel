@@ -54,10 +54,14 @@ export const isPassValid = (password) => {
 }
 
 export const isNotEmpty = (input,inputName) =>{
+
     const inputValue = `${input}`
     if(inputValue.trim() !==""){
         return true
+    }else{
+        return false
     }
+
 }
 
 export const isLetter = (input) => {
@@ -97,4 +101,36 @@ export const isNumberValid = (input,inputName) => {
     }else{
         throw `Enter ${inputName}`
     }
+}
+
+export const isCorrectLength = (input,length,condition) => {
+
+    if(condition === 'gt'){
+        return input.length >= length
+    }else if(condition === 'lt'){
+        return input.length <= length
+    }else if(condition === 'eq'){
+        return input.length === length
+    }
+
+}
+
+export const isIDValid = (input) => {
+
+    if(isNotEmpty(input)){
+
+        if(!isNaN(input)){
+
+            if(isCorrectLength(input,13,'eq')){
+                return true
+            }else{
+                throw 'ID must be 13 characters long'
+            }
+
+        }else{
+            throw 'ID must only have numbers not letters'
+        }
+
+    }
+
 }

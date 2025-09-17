@@ -90,7 +90,6 @@ body{
 .image-cont{
   height:300px;
   width:100%;
-  border:2px solid red;
   animation:imageAnima linear forwards;
   animation-timeline:view();
   animation-range-start:cover;
@@ -123,7 +122,6 @@ body{
   animation-range-start:contain;
   animation-range-end:contain;
   height:200px;
-  background-color:green;
   border-radius:.5rem;
 }
 

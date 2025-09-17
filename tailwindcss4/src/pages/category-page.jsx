@@ -1,3 +1,5 @@
+//renders category page and navigation
+
 import CategoryNav from "../components/category-nav"
 import {Outlet} from "react-router-dom"
 

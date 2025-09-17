@@ -17,6 +17,7 @@ function BookingService(){
     const {serviceID} = useParams()
     const [searchParams,setSearchParams] = useSearchParams()
     const [service,setService] = useState({})
+    const [isLoaded,setIsLoaded] = useState(false)
     const [bookingInfo,setBookingInfo] = useState({
         check_in_date:"",
         check_out_date:""
@@ -40,13 +41,14 @@ function BookingService(){
         const findService = async(serviceID,token)=>{
             try{
             const {data} = await bookService(serviceID,token)
+            console.log(data)
             setService(data.service)
-            setFlashBang(true)
+            setIsLoaded(true)
             }catch(err){
                 if(err.status == "401"){
                     navigate('/login?redirect=true')
                 }else if(err.status == "403"){
-                    console.log('user not permitted for resource')
+                    navigate('/login?redirect=true')
                 }
                console.log(err.message + ' error')
             }
@@ -104,10 +106,11 @@ function BookingService(){
 
     }
 
+
     return (
         <div>
 
-            {<div className={'relative h-[100vh] w-full flex flex-col justify-center items-center bg-gray-100'}>
+            {isLoaded && <div className={'relative h-[100vh] w-full flex flex-col justify-center items-center bg-gray-100'}>
                 {
                     searchParams.get("bookingType") === "stays" || searchParams.get("bookingType") === "activities" ?
                     <StayForm
@@ -130,6 +133,7 @@ function BookingService(){
                     servicePrice={service.price}
                     depart={`${service.location.country},${service.location.city},${service.uniqueFeatures.tripFromAddress.streetName},${service.uniqueFeatures.tripFromAddress.postCode}`}
                     arrival={`${service.uniqueFeatures.tripToAddress.country},${service.uniqueFeatures.tripToAddress.city},${service.uniqueFeatures.tripToAddress.streetName},${service.uniqueFeatures.tripToAddress.postCode}`}/>
+                    
                 }
             </div>}
             

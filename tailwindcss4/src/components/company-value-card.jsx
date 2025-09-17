@@ -6,7 +6,7 @@ function CompanyValueCard(props){
 
     return (
     
-            <div className={'flex items-center shadow-black bg-gray-100 shadow-xl/30  p-2 rounded-xl'}>
+            <div className={'flex items-center bg-gray-100  shadow-md  p-2 rounded-xl'}>
                 <div className={'h-[100px] w-[25%]'}>
                     <Image imageStyle={props.imageStyle} imageURL={props.imageURL}/>
                 </div>

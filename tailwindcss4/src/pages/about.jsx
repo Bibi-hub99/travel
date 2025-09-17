@@ -3,6 +3,8 @@ import {NavLink} from "react-router-dom"
 import { FaChevronDown } from "react-icons/fa6";
 import { useMyContext } from "../context/context";
 import Trends from "../components/trends"
+import Image from "../components/image"
+import {ourServices,ourMission} from "../mockups/middleware"
 
 function AboutPage(){
 
@@ -61,7 +63,9 @@ function AboutPage(){
                 <div className={"flex-cont"}>
 
                     <div className={"image-cont"}>
-
+                        <Image
+                        imageStyle={'h-full w-full rounded-xl'} 
+                        imageURL={'https://plus.unsplash.com/premium_photo-1681487924146-c091598b7e8a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDd8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D'}/>
                     </div>
 
                     <div className={"des-cont"}>
@@ -91,11 +95,20 @@ function AboutPage(){
 
                 <div className={`service-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 pt-10`}>
 
-                    <div className={"service-listings"}></div>
-                    <div className={"service-listings"}></div>
-                    <div className={"service-listings"}></div>
-                    <div className={"service-listings"}></div>
+                    {
+                        ourServices.map((each)=>{
 
+                            return (
+
+                                <div className={"service-listings"} key={`service-lists${each.id}`}>
+                                    <Image
+                                    imageURL={each.imageURL}
+                                    imageStyle={'h-full w-full rounded-xl'}/>
+                                </div>
+                                
+                            )
+                        })
+                    }
 
                 </div>
 
@@ -112,13 +125,32 @@ function AboutPage(){
 
                 <div className={"service-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 lg:justify-center gap-2 pt-10"}>
 
-                    <div className={"service-listings lg:col-span-2"}></div>
-                    <div className={"service-listings lg:col-span-2"}></div>
-                    <div className={"service-listings lg:col-span-2"}></div>
+                    {
+                        ourMission.map((each) => {
+
+                            return (
+
+                                <div className={"service-listings lg:col-span-2"} key={`misson${each.id}`}>
+                                    <Image
+                                    imageURL={each.imageURL}
+                                    imageStyle={'h-full w-full rounded-xl'}/>
+                                </div>
+                                
+                            )
+                        })
+                    }
                     <div className={"flex flex-col flex-row lg:col-span-6 lg:justify-center"}>
 
-                        <div className={"service-listings lg:w-[33.33%] mr-2"}>sssssss</div>
-                        <div className={"service-listings lg:w-[33.33%] ml-2 "}>ssssssss</div>
+                        <div className={"service-listings lg:w-[33.33%] mr-2"}>
+                            <Image
+                            imageURL={"https://images.unsplash.com/photo-1533073526757-2c8ca1df9f1c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2hvaWNlfGVufDB8fDB8fHww"}
+                            imageStyle={'h-full w-full rounded-xl'}/>
+                        </div>
+                        <div className={"service-listings lg:w-[33.33%] ml-2 "}>
+                            <Image
+                            imageURL={"https://plus.unsplash.com/premium_photo-1682309504951-43bae484e04d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cmF0aW5nc3xlbnwwfHwwfHx8MA%3D%3D"}
+                            imageStyle={'h-full w-full rounded-xl'}/>
+                        </div>
 
                     </div>
 
