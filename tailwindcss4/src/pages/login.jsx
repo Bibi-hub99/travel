@@ -8,6 +8,7 @@ import {useState,useEffect} from "react"
 import {accountLogin,findAccountType} from "../crud/users"
 import {useMyContext} from "../context/context"
 import moment from "moment"
+import {toast} from "react-toastify"
 
 function LoginPage(){
 
@@ -49,8 +50,6 @@ function LoginPage(){
             const bearerToken = data.payload.token
             const tokenValidity = moment().add(expIn, 'days')
             
-            console.log(tokenValidity)
-
             const expireIn = tokenValidity.valueOf()
 
             setJwtToken(bearerToken)
@@ -70,7 +69,11 @@ function LoginPage(){
             },3000)
             
         }catch(err){
-            console.log(err.status)
+
+            if(err.status == "401"){
+                toast.error("incorrect login details",{position:"top-center",progress:false,hideProgressBar:true})
+            }
+
         }
     }
 
@@ -83,13 +86,13 @@ function LoginPage(){
     return (
         <div>
 
-            <div className={'bg-blue-500 py-2 px-2 box-border fixed top-0 w-full z-20'}>
-                <Button btnInnerText={'back'} handleClick={goBack} btnStyle={'bg-blue-400 py-2 px-5 rounded-xl cursor-pointer'}/>
+            <div className={'bg-blue-400 py-2 px-2 box-border fixed top-0 w-full z-20'}>
+                <Button btnInnerText={'back'} handleClick={goBack} btnStyle={'bg-blue-300 py-2 px-5 rounded-xl cursor-pointer'}/>
             </div>
 
             <div className={'relative font-medium h-[100vh] text-center flex flex-col items-center justify-center px-2 box-border'}>
 
-                    <div className={'w-[100%] md:w-[70%] lg:w-[50%] shadow-gray-400 shadow-xl bg-white py-2 px-2 box-border rounded-xl'}>
+                    <div className={'w-[100%] md:w-[70%] lg:w-[50%] shadow-gray-400 shadow-sm bg-white py-2 px-2 box-border rounded-xl'}>
                         <h2>Enter Login details</h2>
                         <br></br>
                         <form name={'login-form'} autoComplete={"off"}>

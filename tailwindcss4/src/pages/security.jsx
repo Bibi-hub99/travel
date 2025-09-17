@@ -5,6 +5,7 @@ import Button from "../components/button"
 import Modal2 from "../components/modal2"
 import { MdModeEdit } from "react-icons/md";
 import { useState,useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { updateCredentials,updatePassword,getProfileInformation } from "../crud/users";
 
 function Security(){
@@ -17,6 +18,7 @@ function Security(){
     })
 
     const [userEmail,setUserEmail] = useState("")
+    const navigate = useNavigate()
 
     useEffect(()=>{
 
@@ -32,7 +34,6 @@ function Security(){
         }
 
         fetchProfileInfo()
-
 
     },[])
 
@@ -70,12 +71,13 @@ function Security(){
 
             const {name,value} = credential
             const {data} = await updateCredentials({name,value,jwtToken})
-            console.log(data)
             setUserEmail(data.profileInformation.userEmail)
             setShowModal(false)
             
         }catch(err){
-            console.log(err)
+            if(err.status == "401"){
+                navigate(`/login?redirect=true`)
+            }
         }
 
     }

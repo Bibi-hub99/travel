@@ -4,7 +4,7 @@ import Button from "../components/button"
 import {useState} from "react"
 import {useNavigate} from "react-router-dom"
 import {forgotPassword} from "../crud/users"
-
+import {toast} from "react-toastify"
 function ForgotPassword(){
 
     const [emailInput,setEmailInput] = useState("")
@@ -21,9 +21,15 @@ function ForgotPassword(){
 
         try{
             const {data} = await forgotPassword(emailInput)
-            navigate(`../recover-password?session_id=${data.otp_id}`)
+
+            setTimeout(()=>{
+                navigate(`../recover-password?session_id=${data.otp_id}`)
+            },2000)
+
         }catch(err){
-               
+            if(err.status == "401"){
+                toast.error("no user with that email")
+            }
         }
 
     }

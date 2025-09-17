@@ -1,11 +1,11 @@
 import Navigation from "../components/navigation"
-import {Outlet,useNavigate} from "react-router-dom"
+import {Outlet,useNavigate,ScrollRestoration,useLocation} from "react-router-dom"
 import {useState} from "react"
 import MenuSlider from "../components/menu-slider"
 import MobileSearchForm from "../components/mobileSearch"
-import {ToastContainer} from 'react-toastify';
 import { useEffect } from "react"
-
+import {isLoggedClient} from "../mockups/middleware"
+import { useMyContext } from "../context/context"
 
 function Layout(){
 
@@ -14,9 +14,20 @@ function Layout(){
     footer
      */
 
+    const [value,jwtToken,setJwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
     const [slideWidth,setSlideWidth] = useState('0')
     const [showSearchForm,setShowSearchForm] = useState(false)
     const [searchText,setSearchText] = useState("")
+    const location = useLocation()
+    const navigate = useNavigate()
+
+    const handleRedirect = (redirectLink) =>{
+        navigate(redirectLink)
+    }
+
+    useEffect(()=>{
+        isLoggedClient(location.pathname,accountType,expIn,handleRedirect,"/login?redirect=true")
+    },[useLocation])
 
     const handleSlideWidth = (width)=>{
         setSlideWidth(`${width}%`)
@@ -31,11 +42,10 @@ function Layout(){
         setSearchText(value)
     }
 
-    const navigate = useNavigate()
-
     const handleSearch = () => {
         navigate(`services/search?searchTerm=${searchText}`)
     }
+
 
     return (
         <div>
@@ -43,7 +53,7 @@ function Layout(){
             <Outlet context={[searchText,handleChange,handleSearch]}/>
             <MenuSlider slideWidth={slideWidth} handleSlideWidth={handleSlideWidth}/>
             <MobileSearchForm showSearchForm={showSearchForm} handleSearch={handleSearch} handleChange={handleChange} inputValue={searchText} showForm={showSearchForm} state={false} toggleForm={toggleForm}/>
-            {/*<ToastContainer/>*/}
+            <ScrollRestoration getKey={(location,matches) => location.pathname}/>
         </div>
     )
 

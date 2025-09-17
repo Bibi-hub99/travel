@@ -1,7 +1,7 @@
 //returns comments information about the service for the clients and for adding own comment
 import {useState,useEffect} from "react"
 import Button from "../components/button"
-import {useParams} from "react-router-dom"
+import {useParams,useNavigate} from "react-router-dom"
 import {addComment,getProductData} from "../crud/services"
 import {useMyContext} from "../context/context"
 import CommentCard from "../components/comment-card"
@@ -13,6 +13,7 @@ function CommentsPage(){
     const [value,jwtToken,setJwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
     const [comments,setComments] = useState([])
     const [isLoading,setIsLoading] = useState(false)
+    const navigate = useNavigate()
 
     const handleChange = (evt) => {
         //handles input change
@@ -37,7 +38,9 @@ function CommentsPage(){
                 setComment("")
                 setIsLoading(false)
             }catch(err){
-                console.log(err)
+                if(err.status == "401"){
+                    navigate("/login?redirect=true")
+                }
             }
 
         }

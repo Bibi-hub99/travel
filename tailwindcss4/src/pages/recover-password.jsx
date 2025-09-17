@@ -72,6 +72,9 @@ function RecoverPassword(){
                 }
             })
         }catch(err){
+            setLoadingStyle("hidden")
+            console.log("sssssssssssss")
+            toast.error("OTP invalid",{position:"top-center",hideProgressBar:true,progress:false})
             console.log(err)
         }
 
@@ -83,8 +86,11 @@ function RecoverPassword(){
             const {password,confirm_password,userID} = newPassword
             const {data} = await updatePassword({password,confirm_password,userID})
             toast.success("password updated successfully",{position:"top-center",progress:false,hideProgressBar:true})
+            setTimeout(()=>{
+                navigate("/login")
+            },2000)
         }catch(err){
-            console.log(err)
+            toast.error("could not update password")
         }
 
     }

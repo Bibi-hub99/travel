@@ -6,6 +6,7 @@ import {getProfileInformation,updateInformation} from "../crud/users"
 import DynamicModal from "../components/dynamic-modal"
 import Input from "../components/input"
 import Button from "../components/button"
+import {useNavigate} from "react-router-dom"
 
 function ProfilePage(){
 
@@ -15,6 +16,7 @@ function ProfilePage(){
         
     })
     const [updateState,setUpdateState] = useState(false)
+    const navigate = useNavigate()
 
     const commonStyle = 'border-1 w-full p-2 box-border rounded-xl'
 
@@ -59,11 +61,17 @@ function ProfilePage(){
     const handleUpdateInformation = async (evt) => {
         evt.preventDefault()
         try{
+
             const updateObj = {...changeProfileInfo}
             const {data} = await updateInformation({jwtToken,...updateObj})
             setProfileInfo(data.profileInformation)
             handleUpdateCopy(false,{},toggleChangeProfileInfo)
+
         }catch(err){
+
+            if(err.status == "401"){
+                navigate("/login?redirect=true")
+            }
 
         }
     }

@@ -136,9 +136,8 @@ const forgotPassword = async (req,res,next) => {
         const OTP = []
 
         const user = await userModel.findOne({email:email})
-
+        
         if(user){
-
             while(OTP.length < 5){
 
                 const random = Math.floor(Math.random() * 10)
@@ -162,16 +161,16 @@ const forgotPassword = async (req,res,next) => {
             })
 
             const newPinSaved = await newPin.save()
-            
+
             setTimeout(async()=>{
                 console.log("gggooooooooodddddddd")
                 await pinModel.findByIdAndDelete(newPinSaved._id)
             },180000)
 
-            res.status(200).json({success:true,otp_id:newPinSaved._id,message:"pin created"})
+            return res.status(200).json({success:true,otp_id:newPinSaved._id,message:"pin created"})
 
         }else{
-
+            return res.redirect("/not-authenticated")
         }
 
 
@@ -201,11 +200,11 @@ const verifyOtp = async (req,res,next) => {
             if(isValid){
                 return  res.status(200).json({success:true,userID:findDoc.userID,isValid:isValid})
             }else{
-                return res.status(201).json({success:false})
+                return res.redirect("/not-authenticated")
             }
 
         }else{
-            return res.status(201).json({success:false,message:"invalid otp"})
+            return res.redirect("/not-authenticated")
         }
 
     }catch(err){

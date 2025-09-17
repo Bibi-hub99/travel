@@ -1,6 +1,6 @@
 //build a card component for services like accomodation,hotels and activities
 import Image from "./image"
-import {NavLink} from "react-router-dom"
+import {NavLink,useNavigate} from "react-router-dom"
 import {useMyContext} from "../context/context"
 import Button from "./button"
 import { toast } from "react-toastify"
@@ -10,17 +10,17 @@ import { addFavorite } from "../crud/favorites"
 function ServiceStayCard(props){
 
     const [value,jwtToken,setJwtToken,expIn,setExpIn,accountType,setAccountType] = useMyContext()
+    const navigate = useNavigate()
 
     const handleAddFavs = async() => {
 
         try{
             const serviceID = props.id
             const {data} = await addFavorite({serviceID,jwtToken})
-            console.log(data)
             const notify = () => toast.success("service added to favorites",{className:"bg-red-500",hideProgressBar:true,autoClose:2000})
             notify()
         }catch(err){
-            
+            navigate("/login?redirect=true")
         }
 
     }

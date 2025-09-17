@@ -1,5 +1,6 @@
 import {useMyContext} from "../context/context"
 import {useState,useEffect} from "react"
+import { useNavigate } from "react-router-dom"
 import {getServices} from "../crud/services"
 import ServiceCard from "../provider-components/service-card"
 import Modal from "../components/modal"
@@ -14,13 +15,9 @@ function ViewServicesPage(){
         category:"",
         location:""
     })
-
-
-    console.log(modalService)
-
     const categories = ['','stays','activities']
-
     const isAccomodation = [...categories].some((each)=>each === modalService["category"])
+    const navigate = useNavigate()
 
     const handleChange = (evt) => {
 
@@ -55,7 +52,9 @@ function ViewServicesPage(){
             setMyServices(data.services)
             setShowModal(false)
         }catch(err){
-            console.log(err)
+            if(err.status == "401"){
+                navigate("/login?redirect=true")
+            }
         }
 
     }
@@ -66,7 +65,9 @@ function ViewServicesPage(){
             const {data} = await deleteService({serviceID,jwtToken})
             setMyServices(data.services)
         }catch(err){
-            console.log(err)
+            if(err.status == "401"){
+                navigate("/login?redirect=true")
+            }
         }
 
     }
@@ -111,7 +112,9 @@ function ViewServicesPage(){
                 const {data} = await getServices(jwtToken)
                 setMyServices(data.services)
             }catch(err){
-                console.log(err)
+                if(err.status == "201"){
+                    //navigate()
+                }
             }
         }
         getProviderServices()

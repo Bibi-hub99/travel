@@ -225,7 +225,7 @@ const confirmBooking = async (req,res,next) => {
 
                             await serviceModel.updateOne({_id:serviceID},{$inc:{"uniqueFeatures.numberOfTickets":-1}})
                             await bookingModel.updateOne({serviceID},{$push:{"bookings_information":{userID:userID}}},{upsert:true})
-
+                            console.log("goooooooog")
                             
                             await sendMail({
 

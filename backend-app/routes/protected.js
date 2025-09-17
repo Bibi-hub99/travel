@@ -33,23 +33,23 @@ ProtectedRouter.put('/accounts/account/update-information',passport.authenticate
 ProtectedRouter.put('/accounts/account/update-credential',passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),updateCredentials)
 ProtectedRouter.put("/account/account/update-password",passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),updatePassword)
 
-ProtectedRouter.get("/bookings/services",passport.authenticate("jwt",{session:false,failureRedirect:"/not-authenticated"}),findServiceBookings)
-ProtectedRouter.put("/booking/service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),makeBooking)
+ProtectedRouter.get("/bookings/services",passport.authenticate("jwt",{session:false,failureRedirect:"/not-authenticated"}),isClient,findServiceBookings)
+ProtectedRouter.put("/booking/service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:notAuth1}),isClient,makeBooking)
 
 
 
-ProtectedRouter.get("/services/provider-services",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),getProviderServices)
-ProtectedRouter.post("/services/add-service",passport.authenticate("jwt",{session:false,failureRedirect:'../../../not-authenticated'}),addService)
+ProtectedRouter.get("/services/provider-services",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),isServiceProvider,getProviderServices)
+ProtectedRouter.post("/services/add-service",passport.authenticate("jwt",{session:false,failureRedirect:'../../../not-authenticated'}),isServiceProvider,addService)
 
-ProtectedRouter.put("/services/update-service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),updateService)
-ProtectedRouter.delete("/services/delete-service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),deleteService)
+ProtectedRouter.put("/services/update-service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),isServiceProvider,updateService)
+ProtectedRouter.delete("/services/delete-service/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),isServiceProvider,deleteService)
 
 
-ProtectedRouter.put("/services/add-comment/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),addComment)
+ProtectedRouter.put("/services/add-comment/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),isClient,addComment)
 ProtectedRouter.get("/services/get-comments/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),getComments)
 
-ProtectedRouter.put("/services/favorites/add-favorite/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"/not-authenticated"}),addFavorite)
-ProtectedRouter.get("/services/favorites/get-favorites",passport.authenticate("jwt",{session:false,failureRedirect:'/not-authenticated'}),getFavorites)
-ProtectedRouter.delete("/services/favorites/deleteFavorite/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),deleteFavorite)
+ProtectedRouter.put("/services/favorites/add-favorite/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"/not-authenticated"}),isClient,addFavorite)
+ProtectedRouter.get("/services/favorites/get-favorites",passport.authenticate("jwt",{session:false,failureRedirect:'/not-authenticated'}),isClient,getFavorites)
+ProtectedRouter.delete("/services/favorites/deleteFavorite/:serviceID",passport.authenticate("jwt",{session:false,failureRedirect:"../../../not-authenticated"}),isClient,deleteFavorite)
 
 module.exports = ProtectedRouter

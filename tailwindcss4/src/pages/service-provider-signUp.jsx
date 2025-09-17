@@ -144,7 +144,7 @@ function ServiceProviderSignUp(){
     }
 
     return (
-        <div>
+        <div className={"h-[75vh] overflow-auto py-5 px-1"}>
             <form name={'service-provider-sign-up'} autoComplete={"off"}>
 
                 <fieldset className={'border-1 p-2 box-border'}>
